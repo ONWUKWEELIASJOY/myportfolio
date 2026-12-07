@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinonso, Executive Assistant</title>
+<meta name="claude:search" content="A playful paper-cutout portfolio for an executive assistant named Chinonso. Visitors type the name they want to be called and the page greets them by it, then shows what she takes off a busy leader's plate, her work, how she works and how to reach her. Baby pink, orange, red and green paper with sticky notes, tape and paper clips, and an animated hero where a sticky note slips off a window.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professional with a wink; warm, confident, a little cheeky.
+   IDEA: an executive's desk folder: paper cutouts, sticky notes, tape, clips.
+   PICTURE: a paper-cutout window with Chinonso inside, fixing a sticky note that slips.
+   COLOUR and TYPE: baby pink field, green support, orange and red accents, brown ink; Fredoka, DM Sans, Caveat for notes.
+   LAYOUT: hero poster, tape strip, letter, index cards, case files, sticky-note wall, contact card. */
+:root{color-scheme:light dark;--bg:light-dark(#FFE3EA,#22140F);--paper:light-dark(#FFF8F1,#2E1C16);--ink:light-dark(#2B1610,#FCE9E0);--soft:light-dark(#6B4A3F,#D9B9AC);--pink:light-dark(#FFB8CA,#C26C86);--green:#1E7A4C;--orange:#FF6A2B;--red:#E5383B;--yel:#FFD84D;--line:light-dark(#2B161022,#FCE9E022)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:22px 22px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,50px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--orange);color:#fff;font:600 17px Fredoka,sans-serif;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn.alt{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="clip" viewBox="0 0 24 64"><path d="M8 58V14a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V10" fill="none" stroke="#8a8f99" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<!-- NAME GATE -->
+<style>
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+.gate[hidden]{display:none}
+.gcard{position:relative;width:min(460px,100%);background:var(--paper);padding:38px 30px 30px;border-radius:6px;box-shadow:0 2px 0 var(--line),12px 14px 0 var(--pink);transform:rotate(-1.2deg);animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+.gcard .cl{position:absolute;top:-22px;left:34px;width:24px;height:64px}
+.gcard h2{font-size:clamp(26px,5vw,34px)}
+.gcard label{display:block;margin:20px 0 6px;font-weight:700;font-size:15px}
+.gcard input{width:100%;font:16px "DM Sans";padding:14px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.grow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.gmsg{margin:10px 0 0;font-size:24px;line-height:1.15;color:var(--red);min-height:0}.gmsg:empty{display:none}
+.gcard input.err{border-color:var(--red);background:#E5383B18;animation:nope .3s 2}
+@keyframes nope{50%{transform:translateX(-6px)}}
+.skip{background:none;border:0;color:var(--soft);font:15px "DM Sans";text-decoration:underline;cursor:pointer;min-height:44px}
+@keyframes drop{from{transform:translateY(-40px) rotate(-6deg);opacity:0}}
+</style>
+<div class="gate" id="gate" hidden>
+  <form class="gcard" id="gform" aria-labelledby="gt">
+    <svg class="cl" aria-hidden="true"><use href="#clip"/></svg>
+    <h2 id="gt">Before I take a few things off your plate, what should I call you?</h2>
+    <label for="gname">Your name</label>
+    <input id="gname" maxlength="24" autocomplete="given-name" placeholder="e.g. Femi" required>
+    <p class="gmsg hand" id="gmsg" aria-live="polite"></p>
+    <div class="grow"><button class="btn" type="submit">Let’s get acquainted</button><button class="skip" type="button" id="gskip">I’ll stay mysterious</button></div>
+  </form>
+</div>
+
+<!-- NAV -->
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:700 24px Fredoka,sans-serif;color:var(--ink);text-decoration:none}.logo b{color:var(--orange)}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;display:inline-block}
+.nav ul a:hover{color:var(--red)}
+.nav .btn{min-height:44px;padding:8px 18px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:760px){.nav ul{display:none}}@media(max-width:440px){.nav .btn{font-size:13px;padding:6px 12px;min-height:44px}.logo{font-size:20px}}
+</style>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top">Chinonso<b>.</b></a>
+  <ul><li><a href="#plate">What I handle</a></li><li><a href="#proof">Work</a></li><li><a href="#how">How I work</a></li><li><a href="#hello">Contact</a></li></ul>
+  <a class="btn mail" href="mailto:joyelias199@gmail.com" data-subj="Let’s clear my calendar">Let’s clear your calendar</a>
+</nav>
+
+<!-- HERO -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.ticket{display:inline-block;background:var(--green);color:#fff;font:600 15px Fredoka,system-ui,sans-serif;padding:6px 14px 6px 12px;border-radius:4px;transform:rotate(-2deg);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.hero h1{font-size:clamp(44px,7vw,84px);margin:18px 0 18px}
+.hero h1 .nm{color:var(--red)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:var(--soft);margin:0 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.scene{position:relative;aspect-ratio:1;width:100%;max-width:580px;justify-self:center}
+.frame{position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:14px 16px 0 var(--green);transform:rotate(1.2deg)}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame img.on{opacity:1}
+.scene.oops:not(.has-oops) .frame img.smile{transform:translateY(-6px) rotate(-1.5deg) scale(1.02)}
+.note{position:absolute;left:-3%;top:10%;width:24%;aspect-ratio:1;background:var(--yel);color:#2B1610;padding:2.4% 3%;font:700 clamp(14px,1.9vw,22px)/1 Caveat,cursive;display:flex;align-items:center;text-align:center;box-shadow:0 10px 18px -8px #0006;transform-origin:50% 0;transform:rotate(-7deg);animation:sway 3.2s ease-in-out infinite;z-index:3}
+@keyframes sway{50%{transform:rotate(-2deg)}}
+.note::before{content:"";position:absolute;top:-9px;left:30%;width:40%;height:18px;background:#ffffffaa;transform:rotate(-4deg);box-shadow:0 1px 2px #0002}
+.scene.peel .note{transform:rotate(20deg) skewX(-4deg);transition-duration:.3s}
+.scene.fall .note{transform:translate(-8%,150%) rotate(52deg);transition:transform .6s cubic-bezier(.55,0,.9,.6)}
+.scene.press .note{transform:rotate(5deg) scale(.94)}
+.bub{position:absolute;z-index:4;background:#FFF8F1;color:#2B1610;border:2px solid #2B1610;border-radius:18px;padding:6px 14px;font:700 clamp(18px,2.4vw,26px)/1 Caveat,cursive;opacity:0;transform:scale(.6);transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.b-oops{left:8%;top:16%}.b-fix{left:9%;top:16%;background:var(--green);color:#fff;border-color:var(--green)}
+.scene.oops .b-oops,.scene.fixed .b-fix{opacity:1;transform:scale(1) rotate(-6deg)}
+.bang{position:absolute;left:30%;top:9%;z-index:4;font:700 clamp(28px,4vw,44px) Fredoka;color:var(--red);opacity:0;transition:opacity .1s}
+.scene.oops .bang{opacity:1;animation:shake .3s 2}
+@keyframes shake{50%{transform:rotate(-10deg) translateY(-3px)}}
+
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.scene{max-width:440px}}
+</style>
+<header class="band" id="top" style="padding-top:clamp(28px,4vw,56px)">
+  <div class="hero">
+    <div>
+      <span class="ticket">Executive Assistant · Lagos</span>
+      <h1>Consider it handled, <span class="nm">friend</span>.</h1>
+      <p class="lead">I’m Chinonso, an executive assistant based in Lagos. I support a founder across two companies, coordinate operations and keep the details moving, so the person at the top gets to think about what’s next.</p>
+      <div class="ctas"><a class="btn" href="#hello">Let’s make your day easier</a><a class="btn alt" href="#proof">See the receipts</a></div>
+    </div>
+    <div class="scene cheeky" id="scene" role="img" aria-label="Chinonso leaning out of a paper-cutout window with a pen. A sticky note on the shutter slips off, she goes oops, sticks it back and smiles.">
+      <div class="frame">
+        <video id="heroVid" src="hero.mp4" poster="hero-poster.jpg" muted playsinline preload="auto" width="720" height="720" aria-hidden="true"></video>
+      </div>
+      <div class="note">Your calendar called. It wants me.</div>
+    </div>
+  </div>
+</header>
+
+<!-- TAPE STRIP -->
+<style>
+.tape{background:var(--red);color:#fff;transform:rotate(-1.2deg);margin:10px -2vw;overflow:hidden;border-block:3px dashed #ffffff55}
+.tape div{display:flex;gap:40px;width:max-content;padding:14px 0;font:600 clamp(18px,2.2vw,24px) Fredoka;animation:slide 40s linear infinite}
+.tape span::after{content:"✦";margin-left:40px;color:var(--yel)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-hidden="true"><div id="tapeRow"></div></div>
+
+<!-- LETTER -->
+<style>
+.letter{position:relative;max-width:900px;margin:0 auto;background:var(--paper);padding:clamp(28px,5vw,56px);border-radius:4px;box-shadow:10px 12px 0 var(--pink);transform:rotate(.6deg)}
+.letter .cl{position:absolute;top:-24px;right:60px;width:24px;height:64px}
+.letter h2 .nm{color:var(--orange)}
+.letter p{max-width:62ch;margin:16px 0 0}
+.letter .sig{font-size:34px;color:var(--green);margin-top:18px}
+.stamp{position:absolute;right:clamp(14px,4vw,40px);bottom:clamp(14px,4vw,34px);width:94px;height:94px;border:3px solid var(--red);color:var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 13px/1.15 Fredoka,system-ui,sans-serif;transform:rotate(-14deg);opacity:.85}
+@media(max-width:600px){.stamp{position:static;margin-top:20px}}
+</style>
+<section class="band" aria-labelledby="hi">
+  <div class="letter">
+    <svg class="cl" aria-hidden="true"><use href="#clip"/></svg>
+    <h2 id="hi">Hi <span class="nm">friend</span>, I’m Chinonso.</h2>
+    <p>I’m the person who notices the meeting with no agenda, the invoice nobody chased and the deadline sitting quietly behind a holiday. Right now I work alongside a founder in Lagos across his studio, Zeit, and his shortlet company, ChaletHQ. I plan his milestones, keep the team’s tasks moving and turn loose ideas into finished, shipped work.</p>
+    <p>I also bring something most assistants don’t: I design, I build websites and I’m studying software engineering. When your deck needs fixing at 11pm or a page needs to go live by morning, you won’t need to find someone else.</p>
+    <p class="hand sig">Chinonso Elias</p>
+    <div class="stamp">LAGOS<br>READY<br>TO START</div>
+  </div>
+</section>
+
+<!-- PLATE -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:36px}
+.card{position:relative;background:var(--paper);border-radius:6px;padding:26px 24px 24px;box-shadow:0 1px 0 var(--line);border-top:10px solid var(--c);transition:transform .2s}
+.card:nth-child(odd){transform:rotate(-.8deg)}.card:nth-child(even){transform:rotate(.7deg)}
+.card:hover{transform:rotate(0) translateY(-4px)}
+.card svg{width:58px;height:58px;display:block;margin-bottom:12px}
+.card h3{font-size:23px;margin-bottom:8px}.card p{margin:0;color:var(--soft);font-size:16px}
+.sub{color:var(--soft);max-width:56ch;margin:14px 0 0}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plate" aria-labelledby="plt">
+  <div class="wrap">
+    <h2 id="plt">A full plate? Allow me.</h2>
+    <p class="sub">Here’s what I take off your desk from day one, <span class="nm">friend</span>.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- KEEPING YOU UP -->
+<style>
+.up{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start;background:var(--paper);border-radius:10px;padding:clamp(24px,4vw,44px);box-shadow:10px 10px 0 var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 16px Fredoka,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ans{background:var(--bg);border-radius:8px;padding:22px;min-height:220px;border:2px dashed var(--line)}
+.ans .hand{font-size:30px;color:var(--red);margin:0 0 8px}
+.ans ul{margin:10px 0 0;padding-left:20px}.ans li{margin:6px 0}
+.ans .empty{color:var(--soft);margin:0}
+@media(max-width:760px){.up{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="up" aria-labelledby="upt" style="padding-top:0">
+  <div class="wrap up">
+    <div>
+      <h2 id="upt">What’s keeping you up, <span class="nm">friend</span>?</h2>
+      <p class="sub">Pick one. I’ll show you how I’d handle it.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="ans" id="ans" aria-live="polite"><p class="empty">Your answer goes here. No judgement, everyone has one.</p></div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<style>
+#proof{background:var(--green);color:#FFF8F1}
+#proof .sub{color:#FFE3EA}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:40px}
+.file{position:relative;background:#FFF8F1;color:#2B1610;border-radius:0 10px 10px 10px;padding:30px 26px 26px;margin-top:22px}
+.file::before{content:attr(data-tab);position:absolute;top:-30px;left:0;height:30px;padding:4px 16px 0;background:var(--t);color:var(--tc,#fff);border-radius:10px 10px 0 0;font:600 15px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.file h3{font-size:25px}.file .when{color:#6B4A3F;font-size:15px;margin:4px 0 12px}
+.file ul{margin:0;padding-left:20px}.file li{margin:6px 0}
+.file .win{margin-top:14px;background:var(--pink);padding:10px 14px;border-radius:4px;font:700 21px/1.2 Caveat;color:#2B1610;transform:rotate(-1deg)}
+@media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="proof" aria-labelledby="prt">
+  <div class="wrap">
+    <h2 id="prt">A little foresight. A lot off your plate.</h2>
+    <p class="sub">Behind every smooth day is someone thinking ahead. Here’s where I’ve been doing that.</p>
+    <div class="files" id="files"></div>
+  </div>
+</section>
+
+<!-- ITINERARY CHALLENGE -->
+<style>
+.itin{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:34px}
+.day{position:relative;background:var(--paper);border-radius:6px;padding:26px 22px 18px;box-shadow:0 1px 0 var(--line),8px 8px 0 var(--pink)}
+.day .cl{position:absolute;top:-22px;left:28px;width:24px;height:64px}
+.day h3{font-size:22px;margin-bottom:4px}.day .smp{font-size:13px;color:var(--soft);margin:0 0 12px}
+.slot{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);padding:12px 8px;color:var(--ink);font:16px "DM Sans";cursor:pointer;border-radius:6px;min-height:56px}
+.slot:hover{background:var(--bg)}
+.slot time{font:600 18px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.slot small{display:block;color:var(--soft);font-size:14px}
+.slot.bad{background:#E5383B22;outline:2px solid var(--red)}.slot.miss{animation:shake .3s}
+.verdict{background:var(--yel);color:#2B1610;border-radius:4px;padding:22px;transform:rotate(1.2deg);box-shadow:0 12px 16px -10px #0005}
+.verdict h3{font:700 30px/1.05 Caveat,cursive;margin-bottom:8px}
+.verdict p{margin:8px 0 0}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+@media(max-width:760px){.itin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="spot" aria-labelledby="spt">
+  <div class="wrap">
+    <h2 id="spt">You missed something.</h2>
+    <p class="sub">Here’s a Tuesday for a busy CEO in Lagos. One thing on it won’t survive the day. Tap the slot you think is the problem.</p>
+    <div class="itin">
+      <div class="day">
+        <svg class="cl" aria-hidden="true"><use href="#clip"/></svg>
+        <h3>Tuesday</h3><p class="smp">A sample day I made up for this puzzle</p>
+        <div id="slots"></div>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite">
+        <h3>Take your time.</h3>
+        <p>Everything fits on paper. That’s usually the trap.</p>
+        <p><button class="linkbtn" type="button" id="giveup">Just show me</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<style>
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
+.sticky{background:var(--c);color:#2B1610;padding:22px 20px;min-height:200px;box-shadow:0 12px 16px -10px #0005;position:relative}
+.sticky:nth-child(1){transform:rotate(-2deg)}.sticky:nth-child(2){transform:rotate(1.5deg)}.sticky:nth-child(3){transform:rotate(-1deg)}.sticky:nth-child(4){transform:rotate(2deg)}
+.sticky::before{content:"";position:absolute;top:-9px;left:35%;width:30%;height:18px;background:#ffffffa0}
+.sticky h3{font:700 30px/1 Caveat,cursive;margin-bottom:10px}.sticky p{margin:0;font-size:15.5px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;list-style:none;padding:0}
+.tools li{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:500;font-size:15px}
+.quip{font-size:clamp(26px,3.4vw,38px);color:var(--red);margin-top:30px;transform:rotate(-1deg)}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wall{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how" aria-labelledby="hwt">
+  <div class="wrap">
+    <h2 id="hwt">How I work</h2>
+    <p class="sub">Four habits I bring to every desk I sit at.</p>
+    <div class="wall" id="wall"></div>
+    <p class="hand quip">You had me at “colour-coded spreadsheet.”</p>
+    <ul class="tools" aria-label="Tools I use">
+      <li>Google Workspace</li><li>Todoist</li><li>Figma</li><li>Canva-style templates</li><li>WordPress</li><li>GitHub and Vercel</li><li>Claude and ChatGPT</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+#hello{background:var(--orange);color:#fff}
+.cc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#hello h2 .nm{color:#2B1610}
+#hello p{font-size:19px;max-width:36em}
+.biz{background:#FFF8F1;color:#2B1610;border-radius:8px;padding:28px;box-shadow:10px 10px 0 #2B1610;transform:rotate(2deg)}
+.biz h3{font-size:28px}.biz .role{color:var(--green);font-weight:700;margin:2px 0 16px}
+.biz dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:16px}
+.biz dt{font-weight:700}.biz dd{margin:0;overflow-wrap:anywhere}.biz a{color:#B4261F}
+.copy{margin-top:16px;font:600 15px Fredoka,system-ui,sans-serif;background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+#hello .btn{background:#2B1610;border-color:#2B1610;box-shadow:4px 4px 0 #fff}
+@media(max-width:760px){.cc{grid-template-columns:minmax(0,1fr)}}
+footer{text-align:center;padding:26px 16px 36px;color:var(--soft);font-size:15px}
+footer button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+</style>
+<section class="band" id="hello" aria-labelledby="hlt">
+  <div class="wrap cc">
+    <div>
+      <h2 id="hlt">We could work very well together, <span class="nm">friend</span>.</h2>
+      <p>If your days feel like ten tabs open at once, let’s talk. I’ll bring the notebook, the follow-ups and the calm.</p>
+      <a class="btn mail" href="mailto:joyelias199@gmail.com" data-subj="Let’s make my day easier">Make the first move</a>
+      <p class="hand" style="font-size:26px;margin:12px 0 0">I’ll handle the follow-through.</p>
+    </div>
+    <div class="biz">
+      <h3>Joy Chinonso Elias</h3>
+      <p class="role">Executive Assistant · Lagos, Nigeria</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:joyelias199@gmail.com">joyelias199@gmail.com</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/chinonso-elias77432/">chinonso-elias77432</a></dd>
+        <dt>Design work</dt><dd><a href="https://onwukweeliasjoy.github.io/myportfolio/">My design portfolio</a></dd>
+      </dl>
+      <button class="copy" id="copy" type="button">Copy my email</button>
+    </div>
+  </div>
+</section>
+<style>
+.fup{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:4px;background:var(--yel);color:#2B1610;box-shadow:0 12px 18px -10px #0007;transform:translateY(140%) rotate(-3deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px)}
+.fup.show{transform:translateY(0) rotate(-3deg)}
+.fup button{background:none;border:0;color:inherit;cursor:pointer;min-height:44px}
+.fup .go{font:700 22px Caveat,cursive;padding:6px 6px 6px 16px;text-align:left}
+.fup .x{font:600 18px Fredoka,system-ui,sans-serif;padding:0 14px;opacity:.6}
+</style>
+<div class="fup" id="fup" aria-live="polite"><button class="go" type="button" id="fgo">☐ Follow up later</button><button class="x" type="button" id="fx" aria-label="Dismiss">×</button></div>
+<footer>P.S. I already know where the stapler is. · <button type="button" id="rename">Not <span class="nm">friend</span>? Change your name</button></footer>
+
+<script>
+{
+const KEY='chinonso-visitor';
+const tape=['Calendars','Inboxes','Meeting notes','Follow-ups','Travel plans','Vendor wrangling','Decks at 11pm','Deadlines','Team check-ins'];
+document.getElementById('tapeRow').innerHTML=[...tape,...tape].map(t=>`<span>${t}</span>`).join('');
+
+const ic={
+cal:'<rect x="6" y="12" width="46" height="40" rx="6" fill="#FFF" stroke="#2B1610" stroke-width="3"/><rect x="6" y="12" width="46" height="12" rx="6" fill="#E5383B"/><path d="M18 6v12M40 6v12" stroke="#2B1610" stroke-width="3" stroke-linecap="round"/><path d="M17 36l6 6 12-12" fill="none" stroke="#1E7A4C" stroke-width="4" stroke-linecap="round"/>',
+mail:'<rect x="5" y="14" width="48" height="34" rx="5" fill="#FFB8CA" stroke="#2B1610" stroke-width="3"/><path d="M6 17l23 17 23-17" fill="none" stroke="#2B1610" stroke-width="3"/><circle cx="48" cy="14" r="7" fill="#FF6A2B"/>',
+note:'<rect x="10" y="6" width="38" height="48" rx="4" fill="#FFF" stroke="#2B1610" stroke-width="3"/><path d="M18 20h22M18 29h22M18 38h14" stroke="#2B1610" stroke-width="3" stroke-linecap="round"/><path d="M44 40l8-8 4 4-8 8h-4z" fill="#FFD84D" stroke="#2B1610" stroke-width="2"/>',
+list:'<rect x="8" y="6" width="42" height="48" rx="5" fill="#FFD84D" stroke="#2B1610" stroke-width="3"/><path d="M16 20l3 3 6-6M16 34l3 3 6-6" fill="none" stroke="#1E7A4C" stroke-width="3" stroke-linecap="round"/><path d="M30 20h12M30 34h12M16 46h26" stroke="#2B1610" stroke-width="3" stroke-linecap="round"/>',
+deck:'<rect x="4" y="10" width="50" height="32" rx="4" fill="#FFF" stroke="#2B1610" stroke-width="3"/><rect x="12" y="18" width="16" height="16" rx="3" fill="#FF6A2B"/><path d="M34 22h12M34 30h8" stroke="#2B1610" stroke-width="3" stroke-linecap="round"/><path d="M29 42v10M20 54h18" stroke="#2B1610" stroke-width="3" stroke-linecap="round"/>',
+bag:'<rect x="9" y="16" width="40" height="36" rx="6" fill="#1E7A4C" stroke="#2B1610" stroke-width="3"/><path d="M20 16v-4a9 9 0 0 1 18 0v4" fill="none" stroke="#2B1610" stroke-width="3"/><circle cx="29" cy="34" r="7" fill="#FFD84D"/>'};
+const cards=[
+['cal','#E5383B','Calendar and priorities','I guard your time, sort what can wait from what can’t, and make sure every meeting has a reason to exist.'],
+['mail','#FFB8CA','Inbox and communication','Replies drafted in your voice, threads chased to the end, and only the things that truly need you reach you.'],
+['note','#FFD84D','Meetings and minutes','Agendas before, clean notes and owners after. Nothing agreed in a room gets lost on the way out.'],
+['list','#1E7A4C','Projects and follow-through','I keep the task list honest, check in with the team and close loops before they turn into problems.'],
+['deck','#FF6A2B','Decks, docs and design','Board decks, one-pagers, social posts and web updates. I design and build, so they look the part too.'],
+['bag','#1E7A4C','Ops and coordination','Vendors, logistics, events and errands, handled with a plan B in my back pocket.']];
+document.getElementById('cards').innerHTML=cards.map(([i,c,t,d])=>`<article class="card" style="--c:${c}"><svg viewBox="0 0 58 58" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const files=[
+['#E5383B','Founder support','Zeit and ChaletHQ','Supporting the founder · Nov 2026 to now',['Built the ChaletHQ milestone calendar so the founder could see every launch and content date at a glance','Designed, coded and launched the new Zeit website, now live at withzeit.com','Keep team tasks moving with teammates in Todoist','Ran a UI and UX audit of ChaletHQ and bring options to the founder ready to approve'],'Decisions arrive ready to sign off, not half-finished.'],
+['#FF6A2B','Brand and systems','The Station Magazine','Brand refresh · Client project',['Refreshed the logo and chose the brand fonts, approved by the client','Built carousel templates so daily posts go out without waiting on a designer'],'A system that runs every day without me in the room.'],
+['#FFD84D','Client work','Freelance design and web','Lagos and diaspora businesses',['WordPress websites, flyers and social design for small businesses','Own each brief end to end: scope, revisions, deadlines and handover'],'Clients get one point of contact and no surprises.'],
+['#C26C86','Communication','Teaching and content','YouTube and Instagram',['Run my own YouTube channel and plan content on a calendar','Explain technical topics clearly to people learning from scratch'],'If I can explain code to a beginner, I can brief anyone.']];
+document.getElementById('files').innerHTML=files.map(([c,tab,t,w,li,win])=>`<article class="file" style="--t:${c}${c==='#FFD84D'?';--t:#FF6A2B;background:#FFD84D':''}" data-tab="${tab}"><h3>${t}</h3><p class="when">${w}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><p class="win">${win}</p></article>`).join('');
+
+const wall=[['#FFD84D','I write it down.','If it was said in a meeting, it lives somewhere you can find it.'],['#FFB8CA','I close the loop.','Every “I’ll get back to you” gets a date and an owner.'],['#B8E6C9','I protect your focus.','Your deep-work hours are not up for grabs.'],['#FFC9A8','I think a step ahead.','The car is booked before you ask how you’re getting there.']];
+document.getElementById('wall').innerHTML=wall.map(([c,t,d])=>`<div class="sticky" style="--c:${c}"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* visitor name */
+const gate=document.getElementById('gate'),inp=document.getElementById('gname');
+const mails=document.querySelectorAll('a.mail');
+const setMail=n=>{const sig=(n&&n!=='friend')?n:'';const body=`Hi Chinonso,\n\nI just went through your portfolio and I’d love to chat about how you could support me.\n\nA good time to talk would be: \n\nThe thing on my plate I’d hand you first: \n\nTalk soon,\n${sig}`;mails.forEach(a=>a.href='mailto:joyelias199@gmail.com?subject='+encodeURIComponent(a.dataset.subj)+'&body='+encodeURIComponent(body))};
+setMail('');
+const setName=n=>{document.querySelectorAll('.nm').forEach(e=>e.textContent=n);setMail(n)};
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+if(saved)setName(saved);else{gate.hidden=false;setTimeout(()=>inp.focus(),300)}
+const close=()=>{gate.hidden=true};
+const cheeky=/\b(daddy|dady|daddi|papi|zaddy|sugar ?daddy|mummy|mommy|mami|babe|baby|bae|boo|honey|hun|sexy|sweet ?heart|sweetie|darling|my ?love|love)\b/i;
+const gmsg=document.getElementById('gmsg');
+const save=n=>{setName(n);try{localStorage.setItem(KEY,n)}catch(e){}};
+document.getElementById('gform').addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim().replace(/\s+/g,' ').slice(0,24);if(!n)return;
+ if(cheeky.test(n)){gmsg.textContent='Error: are you sure about that? 🤨';inp.setAttribute('aria-invalid','true');inp.classList.remove('err');void inp.offsetWidth;inp.classList.add('err');inp.select();return}
+ save(n);close()});
+inp.addEventListener('input',()=>{gmsg.textContent='';inp.removeAttribute('aria-invalid');inp.classList.remove('err')});
+document.getElementById('gskip').addEventListener('click',()=>{setName('friend');try{localStorage.setItem(KEY,'friend')}catch(e){}close()});
+document.getElementById('rename').addEventListener('click',()=>{inp.value='';gate.hidden=false;inp.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gate.hidden)document.getElementById('gskip').click()});
+
+/* copy email */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('joyelias199@gmail.com');cp.textContent='Copied. Talk soon!'}catch(e){cp.textContent='joyelias199@gmail.com'}});
+
+/* hero video: plays, holds on the wink, plays again */
+const vid=document.getElementById('heroVid');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){vid.addEventListener('ended',()=>setTimeout(()=>{vid.currentTime=0;vid.play().catch(()=>{})},2600));vid.play().catch(()=>{})}
+
+/* what's keeping you up */
+const ups=[
+['Calendar chaos','I had a feeling. Here’s how I can help.',['I built the ChaletHQ milestone calendar so every launch and content date sits on one page','I protect focus time first, then fit meetings around it','Weekly look-ahead every Friday so Monday never surprises you']],
+['Too many follow-ups','I had a feeling. Here’s how I can help.',['I keep the team’s tasks moving in Todoist, with owners and dates on everything','Every “I’ll get back to you” becomes a dated reminder, chased for you','On client work I own the brief end to end, so nothing waits on you']],
+['Travel logistics','I had a feeling. Here’s how I can help.',['I plan trips the way I plan launches: every leg, buffer and backup on one page','Bookings, documents and contacts shared in one place before you leave','In Lagos, traffic is part of the plan, not an excuse (see the puzzle below)']]];
+const chips=document.getElementById('chips'),ans=document.getElementById('ans');
+chips.innerHTML=ups.map((u,k)=>`<button class="chip" type="button" aria-pressed="false" data-k="${k}">${u[0]}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const [t,h,l]=ups[b.dataset.k];ans.innerHTML=`<p class="hand">${h}</p><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`});
+
+/* itinerary challenge */
+const day=[['8:30','Leadership stand-up','Office, Ikeja · 30 min'],['10:00','Investor call','Video · 60 min'],['12:30','Lunch with a partner','Victoria Island · 60 min'],['14:00','Product review with the team','Office, Ikeja · 45 min',1],['16:00','Sign off the weekly report','Desk · 30 min']];
+const slots=document.getElementById('slots'),ver=document.getElementById('verdict');
+slots.innerHTML=day.map(([t,w,d,bad],k)=>`<button class="slot" type="button" data-k="${k}"><time>${t}</time><span>${w}<small>${d}</small></span></button>`).join('');
+const solve=caught=>{slots.querySelectorAll('.slot')[3].classList.add('bad');ver.innerHTML=`<h3>${caught?'Already caught it. Just checking if you were paying attention.':'Already caught it. You were busy, that’s what I’m for.'}</h3><p>Lunch on the Island ends at 1:30. The review in Ikeja starts at 2:00. That’s 30 minutes for a drive that can take well over an hour at that time of day.</p><p><b>My fix:</b> move the lunch to the Ikeja side, or join the review by video from the car with the deck sent ahead. Either way, you arrive calm.</p>`};
+slots.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;if(day[b.dataset.k][3])solve(true);else{b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');ver.innerHTML=`<h3>Close, but not that one.</h3><p>Hint: look at where you are, not just when.</p><p><button class="linkbtn" type="button" id="giveup">Just show me</button></p>`}});
+ver.addEventListener('click',e=>{if(e.target.id==='giveup')solve(false)});
+
+/* persistent follow-up */
+const fup=document.getElementById('fup'),fgo=document.getElementById('fgo');let done=false;
+let hid=false;try{hid=sessionStorage.getItem('fup')==='1'}catch(e){}
+const onScroll=()=>{if(hid||done)return;fup.classList.toggle('show',scrollY>innerHeight*1.2)};
+addEventListener('scroll',onScroll,{passive:true});
+fgo.addEventListener('click',()=>{if(done){location.hash='#hello';return}done=true;fgo.textContent='☑ I said I’d follow up.';setTimeout(()=>fup.classList.remove('show'),2600)});
+document.getElementById('fx').addEventListener('click',()=>{hid=true;fup.classList.remove('show');try{sessionStorage.setItem('fup','1')}catch(e){}});
+}
+</script>
+</body>
+</html>

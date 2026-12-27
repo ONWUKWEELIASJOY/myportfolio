@@ -39,6 +39,10 @@ main{flex:1;overflow-y:auto;padding:16px}
 .m small{display:block;font-size:13px;opacity:.7}
 .m button{display:block;margin-top:6px;background:var(--bg);color:var(--ink)}
 form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#gate .ghost{display:flex;flex-direction:column;gap:12px}.ghost b{height:46px;width:56%;border-radius:18px;background:var(--soft)}.ghost b:nth-child(even){align-self:flex-end;background:var(--ink)}.ghost b:nth-child(3n){width:72%;height:70px}
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow-y:auto;background:light-dark(#ffffff80,#0c0c0c80);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card{width:100%;max-width:420px;padding:28px 24px;border-radius:28px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 60px #0003}.card h2{font-size:28px;line-height:1.1;letter-spacing:-.03em;margin:14px 0 10px}.card p{margin:0}#gateMsg{font-weight:600;min-height:24px;margin-bottom:6px}
+#gateForm{padding:0;border:0;margin:18px 0 10px}#answer{flex:1;font:inherit;padding:10px 16px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:inherit}
 textarea{flex:1;font:inherit;padding:10px 16px;height:46px;max-height:140px;resize:none;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:inherit}
 #status{padding:8px 16px;font-size:14px;background:var(--soft)}
 </style>
@@ -54,6 +58,18 @@ textarea{flex:1;font:inherit;padding:10px 16px;height:46px;max-height:140px;resi
   <main id="main">
     <section id="ask" class="panel" hidden><h2 id="askT"></h2><p id="askP"></p><div class="row"><button id="askYes" class="main"></button><button id="askNo">Cancel</button></div></section>
 
+    <section id="gate" hidden>
+      <div class="ghost" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="veil"><div class="card" role="dialog" aria-modal="true" aria-labelledby="gateT">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="3"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.3" fill="#ff590d" stroke="#ff590d"/></svg>
+      <h2 id="gateT">Hi Adetona, this chat is locked<i>.</i></h2>
+      <p><label for="answer">To open it, type the last message Chinonso sent you in your X DMs.</label></p>
+      <form id="gateForm"><input id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200"><button id="unlock" class="main">Unlock</button></form>
+      <p id="gateMsg" role="status"></p>
+      <p class="note">Capital letters and punctuation don't matter.</p>
+      </div></div>
+    </section>
+
     <section id="start" class="panel" hidden>
       <h2>A chat only two people can read<i>.</i></h2>
       <p>Create your link and send it to someone. They open it and type. No sign-up, no names, no phone numbers shown.</p>
@@ -64,7 +80,7 @@ textarea{flex:1;font:inherit;padding:10px 16px;height:46px;max-height:140px;resi
     <section id="inbox" hidden>
       <p><b>Link to send Adetona</b></p>
       <div class="link"><input id="share" readonly aria-label="Link to send Adetona"><button id="copy" class="main">Copy</button></div>
-      <p class="note">Made for Adetona. If anyone else opens it, they get their own separate chat and can't see his.</p>
+      <p class="note">Locked. He has to type your last DM to him before the chat opens.</p>
       <p id="locked" class="note" hidden><b>Locked to one person.</b> Messages from anyone else are ignored.</p><div id="list"></div>
       <p id="none">No messages yet. Keep this page, and check it every day.</p>
       <div class="row"><button id="move">Use on my other device</button><button id="fresh" hidden></button></div>
@@ -85,7 +101,7 @@ var NOBLE=(()=>{var Y=Object.defineProperty;var At=Object.getOwnPropertyDescript
 </script>
 <script>
 {
-const OWNER='Chinonso', GUEST='Adetona', ROOM='BC_QvxaIk5MZ3rY-_gpnZbzqiXTsHTExN9kdEMtjhnXiGxNtjw5LRno646eDd4SVxN5R2pjQQ-w9aKEJMUIjlEk', RELAYS=['nos.lol', 'relay.primal.net', 'nostr.mom', 'relay.snort.social', 'offchain.pub'], KIND=30078, DAYS=7, MAXB=2400;
+const OWNER='Chinonso', GUEST='Adetona', LOCK={"salt": "aOiTH2pcdNhmAxiGt7q3gg", "iv": "9N188JzgmPF_jWfZ", "c": "gMUSuLRkPQND6ID0PtnL__SkcjMUJhTqgLvzF3SIUKK6UXgDPbH4SmdHuqf1P-Gg5e57cLv67ajXjZna8WhZC3t_mLKbeCtR0MPzthTftj3B_8Vaebz2J0tYa01EIC4TWSOBInb4qg"}, RELAYS=['nos.lol', 'relay.primal.net', 'nostr.mom', 'relay.snort.social', 'offchain.pub'], KIND=30078, DAYS=7, MAXB=2400;
 const $=id=>document.getElementById(id), te=new TextEncoder(), S=crypto.subtle;
 const EC={name:'ECDH',namedCurve:'P-256'};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -178,7 +194,7 @@ function join(h,mine,wait){
 }
 const status=t=>{$('status').textContent=t;$('status').hidden=!t};
 
-const show=(...ids)=>{for(const i of['ask','start','inbox','chat','form','back','del'])$(i).hidden=!ids.includes(i)};
+const show=(...ids)=>{for(const i of['ask','gate','start','inbox','chat','form','back','del'])$(i).hidden=!ids.includes(i)};
 function head(t,s){$('title').replaceChildren(t,Object.assign(document.createElement('i'),{textContent:'.'}));$('sub').textContent=s}
 let asking=false;
 function ask(t,p,yes){
@@ -237,7 +253,7 @@ async function begin(){
 async function asOwner(s){role='owner';store='pc-owner';st=s;room=s.pub;open=null;await begin()}
 async function boot(){
   if(!S){status('This page needs a secure https link.');return}
-  const own=read('pc-owner'), h=location.hash.slice(1)||(own?'':ROOM);
+  const own=read('pc-owner'), h=location.hash.slice(1)||(own?'':read('pc-open')||'');
   if(h.startsWith('mine-')){
     history.replaceState(null,'',location.pathname);
     let s;try{const j=JSON.parse(new TextDecoder().decode(un(h.slice(5))));const jwk={kty:'EC',crv:'P-256',x:j.x,y:j.y,d:j.d};await S.importKey('jwk',jwk,EC,false,['deriveKey']);
@@ -249,9 +265,21 @@ async function boot(){
     role='guest';room=h;open=h;store='pc-guest-'+h.slice(-20);st=read(store)||await newId();return begin();
   }
   if(own)return asOwner(own);
-  show('start');
+  show('gate');head(OWNER,'Private, locked on both ends');
 }
 
+/* The chat's address is encrypted with the answer, so the page can't open without it. */
+$('gateForm').onsubmit=async e=>{
+  e.preventDefault();const a=$('answer').value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  if(!a||$('unlock').disabled)return;
+  $('unlock').disabled=true;$('gateMsg').textContent='Checking…';
+  try{
+    const k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(LOCK.salt),iterations:600000},await S.importKey('raw',te.encode(a),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+    const pub=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:un(LOCK.iv)},k,un(LOCK.c)));
+    write('pc-open',pub);status('');role='guest';room=open=pub;store='pc-guest-'+pub.slice(-20);st=read(store)||await newId();await begin();
+  }catch{$('gateMsg').textContent='That is not it. Check your last DM and try again.'}
+  $('unlock').disabled=false;
+};
 $('create').onclick=async()=>{status('');history.replaceState(null,'',location.pathname);await asOwner(await newId())};
 $('copy').onclick=()=>copy($('copy'),$('share').value,$('share'));
 $('copyKey').onclick=()=>copy($('copyKey'),$('key').value,$('key'));

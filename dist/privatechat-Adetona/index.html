@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private chat</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://ntfy.sh; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f5f5f5);--soft:light-dark(#f0f0f0,#1f1f1f);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#dcdcdc,#333);--dot:#ff590d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{height:100vh;height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.02em}
+h1 i,h2 i{color:var(--dot);font-style:normal}
+header p{margin:0;font-size:13px;color:var(--mute)}
+header div{flex:1}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
+main{flex:1;overflow-y:auto;padding:16px}
+.panel h2{font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:8vh 0 14px}
+.panel p{max-width:52ch}
+.note{font-size:14px;color:var(--mute);margin:0 0 16px}
+.link{display:flex;gap:8px;margin:0 0 8px}
+.link input{flex:1;font:inherit;padding:10px 14px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.conv{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 4px;font-weight:400}
+.conv b{display:block}.conv span{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv.new b::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-left:8px}
+#log{display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;align-self:flex-start;background:var(--soft);padding:9px 14px;border-radius:18px 18px 18px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:18px 18px 4px 18px}
+.m small{display:block;font-size:13px;opacity:.7}
+.m button{display:block;margin-top:6px;background:var(--bg);color:var(--ink)}
+form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+textarea{flex:1;font:inherit;padding:10px 16px;height:46px;max-height:140px;resize:none;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:inherit}
+#status{padding:8px 16px;font-size:14px;background:var(--soft)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="back" aria-label="Back to all chats" hidden>Back</button>
+    <div><h1 id="title">Private chat<i>.</i></h1><p id="sub"></p></div>
+    <button id="del" hidden>Delete</button>
+  </header>
+  <div id="status" role="status" hidden></div>
+  <main id="main">
+    <section id="ask" class="panel" hidden><h2 id="askT"></h2><p id="askP"></p><div class="row"><button id="askYes" class="main"></button><button id="askNo">Cancel</button></div></section>
+
+    <section id="start" class="panel" hidden>
+      <h2>A chat only two people can read<i>.</i></h2>
+      <p>Create your link and send it to someone. They open it and type. No sign-up, no names, no phone numbers shown.</p>
+      <div class="row"><button id="create" class="main">Create my chat link</button></div>
+      <p class="note">Were you sent here to message someone? The link you opened is incomplete. Ask them to send the full link again.</p>
+    </section>
+
+    <section id="inbox" hidden>
+      <p><b>Link to send Adetona</b></p>
+      <div class="link"><input id="share" readonly aria-label="Link to send Adetona"><button id="copy" class="main">Copy</button></div>
+      <p class="note">Made for Adetona. If anyone else opens it, they get their own separate chat and can't see his.</p>
+      <p id="locked" class="note" hidden><b>Locked to one person.</b> Messages from anyone else are ignored.</p><div id="list"></div>
+      <p id="none">No messages yet. Keep this page, and check it at least every few hours.</p>
+      <div class="row"><button id="move">Use on my other device</button><button id="fresh" hidden></button></div>
+      <div id="moveBox" hidden><div class="link"><input id="key" readonly aria-label="Your private inbox link"><button id="copyKey">Copy</button></div><p class="note"><b>For you only. Never send this one to anybody.</b> Whoever has it can read your chats and reply as you.</p></div>
+    </section>
+
+    <section id="chat" hidden><p id="hello" class="note"></p><div class="row" id="lockRow" hidden><button id="lock"></button></div><div id="log" aria-live="polite"></div></section>
+  </main>
+  <form id="form" hidden><textarea id="text" rows="1" maxlength="1000" placeholder="Type a message" aria-label="Message"></textarea><button id="send" class="main">Send</button></form>
+</div>
+<script>
+{
+const OWNER='Chinonso', GUEST='Adetona', ROOM='BC_QvxaIk5MZ3rY-_gpnZbzqiXTsHTExN9kdEMtjhnXiGxNtjw5LRno646eDd4SVxN5R2pjQQ-w9aKEJMUIjlEk', RELAY='https://ntfy.sh/', MAXB=2400;
+const $=id=>document.getElementById(id), te=new TextEncoder(), S=crypto.subtle;
+const EC={name:'ECDH',namedCurve:'P-256'};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+let canSave=true;
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{canSave=false}};
+const drop=k=>{try{localStorage.removeItem(k)}catch{}};
+
+/* st: {jwk, pub, seen:[], last, convs:{peerPub:{msgs:[{id,me,text,at}],unread}}} */
+let role, store, st, room, topic, priv, open=null, es, timer, keys={};
+
+const hex=async s=>[...new Uint8Array(await S.digest('SHA-256',te.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const names={};
+const nick=async p=>names[p]??=(h=>['Blue','Green','Golden','Silver','Purple','Red','White','Black'][parseInt(h.slice(0,2),16)%8]+' '+['Lion','Heron','Eagle','Tiger','Dolphin','Parrot','Antelope','Falcon'][parseInt(h.slice(2,4),16)%8]+' '+(10+parseInt(h.slice(4,8),16)%90))(await hex(p));
+
+async function newId(){
+  const k=await S.generateKey(EC,true,['deriveKey']);
+  return {jwk:await S.exportKey('jwk',k.privateKey),pub:b64(await S.exportKey('raw',k.publicKey)),seen:[],last:null,convs:{}};
+}
+const keyFor=async peer=>keys[peer]??=await S.deriveKey({name:'ECDH',public:await S.importKey('raw',un(peer),EC,false,[])},priv,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const save=()=>write(store,st);
+
+/* d is the direction, 'in' to the owner or 'out' to the visitor; p is the visitor's public key.
+   Both are authenticated, so nobody can turn a message round or move it to another chat. */
+async function post(peer,msg){
+  const d=role==='owner'?'out':'in', p=role==='owner'?peer:st.pub, iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await S.encrypt({name:'AES-GCM',iv,additionalData:te.encode(d+p)},await keyFor(peer),te.encode(JSON.stringify(msg)));
+  const r=await fetch(RELAY+topic,{method:'POST',body:JSON.stringify({v:1,d,p,iv:b64(iv),c:b64(c)})});
+  if(!r.ok)throw new Error(r.status===429?'busy':'relay');
+}
+async function receive(e){
+  try{
+    const o=JSON.parse(e.message);
+    if(o.v!==1||!['in','out'].includes(o.d)||typeof o.p!=='string')return;
+    if(role==='guest'&&o.p!==st.pub)return;
+    const peer=role==='owner'?o.p:room;
+    if(role==='owner'&&st.only&&peer!==st.only)return;
+    const m=JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:un(o.iv),additionalData:te.encode(o.d+o.p)},await keyFor(peer),un(o.c))));
+    if(typeof m.text!=='string'||typeof m.id!=='string'||st.seen.includes(m.id))return;
+    const me=(o.d==='out')===(role==='owner');
+    const c=st.convs[peer]??={msgs:[],unread:false};
+    c.msgs.push({id:m.id,me,text:m.text.slice(0,1000),at:e.time*1000});
+    if(!me&&(open!==peer||document.hidden))c.unread=true;
+    st.seen.push(m.id);st.seen=st.seen.slice(-1000);
+  }catch{/* not for us, or junk posted by a stranger */}
+}
+let queue=Promise.resolve();
+function listen(){
+  clearTimeout(timer);es?.close();
+  const mine=es=new EventSource(RELAY+topic+'/sse?since='+encodeURIComponent(st.last||'all'));
+  mine.onopen=()=>{if(mine===es)status('')};
+  mine.onmessage=ev=>{
+    queue=queue.then(async()=>{
+      if(mine!==es)return;
+      let e;try{e=JSON.parse(ev.data)}catch{return}
+      if(e.event!=='message')return;
+      await receive(e);st.last=e.id;save();await draw();
+    });
+  };
+  mine.onerror=()=>{if(mine!==es)return;mine.close();status('Reconnecting…');timer=setTimeout(listen,3000)};
+}
+const status=t=>{$('status').textContent=t;$('status').hidden=!t};
+
+const show=(...ids)=>{for(const i of['ask','start','inbox','chat','form','back','del'])$(i).hidden=!ids.includes(i)};
+function head(t,s){$('title').replaceChildren(t,Object.assign(document.createElement('i'),{textContent:'.'}));$('sub').textContent=s}
+let asking=false;
+function ask(t,p,yes){
+  asking=true;show('ask');$('askT').textContent=t;$('askP').textContent=p;$('askYes').textContent=yes;
+  return new Promise(r=>{const end=v=>{asking=false;r(v)};$('askYes').onclick=()=>end(true);$('askNo').onclick=()=>end(false)});
+}
+const when=t=>new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const phone=t=>t.match(/\+?\d[\d\s().-]{7,}\d/)?.[0];
+async function copy(btn,text,input){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch{input?.select();btn.textContent='Press and hold to copy'}
+  setTimeout(()=>btn.textContent=old,1800);
+}
+async function draw(){
+  if(asking||!role)return;
+  const seen=Object.entries(st.convs).filter(([p])=>!st.only||p===st.only), n=seen.filter(([,c])=>c.unread).length;
+  document.title=(n?`(${n}) `:'')+'Private chat';
+  if(role==='owner'&&!open){
+    show('inbox');head('Chat with '+GUEST,'Your private inbox');
+    $('share').value=location.origin+location.pathname.replace(/\/$/,'');
+    const rows=[];
+    $('locked').hidden=!st.only;
+    const sorted=seen.sort((a,b)=>b[1].msgs.at(-1)?.at-a[1].msgs.at(-1)?.at);
+    for(const[p,c]of sorted){
+      const b=document.createElement('button'),l=c.msgs.at(-1);b.className='conv'+(c.unread?' new':'');
+      b.append(Object.assign(document.createElement('b'),{textContent:await nick(p)}),Object.assign(document.createElement('span'),{textContent:(l?.me?'You: ':'')+(l?.text||'')}));
+      b.onclick=()=>{open=p;drawn='';draw()};rows.push(b);
+    }
+    $('list').replaceChildren(...rows);$('none').hidden=rows.length>0;return;
+  }
+  const c=st.convs[open]||{msgs:[]};
+  if(c.unread&&!document.hidden){c.unread=false;save()}
+  show('chat','form','del',...(role==='owner'?['back']:[]));
+  const me=await nick(role==='owner'?open:st.pub);
+  head(role==='owner'?me:OWNER,'Private, locked on both ends');
+  $('hello').textContent=role==='owner'?'Replies reach them when they open the same link again in the same browser.':
+    `Hi ${GUEST}, this chat is for you. Only you and ${OWNER} can read it. You appear as “${me}”. To see the reply, come back to this same link in this same browser within 12 hours.`+(canSave?'':' Your browser is not saving this chat, so keep the page open.');
+  $('lockRow').hidden=role!=='owner';$('lock').textContent=st.only?'Unlock, allow others':'Only allow this person';
+  const sig=open+c.msgs.length+(c.msgs.at(-1)?.id||'');
+  if(sig===drawn)return;drawn=sig;
+  $('log').replaceChildren(...c.msgs.map(m=>{
+    const d=document.createElement('div');d.className='m'+(m.me?' me':'');d.append(m.text);
+    const ph=!m.me&&phone(m.text);
+    if(ph){const b=document.createElement('button');b.type='button';b.textContent='Copy number';b.onclick=()=>copy(b,ph.trim());d.append(b)}
+    d.append(Object.assign(document.createElement('small'),{textContent:when(m.at)}));return d;
+  }));
+  $('main').scrollTop=$('main').scrollHeight;
+}
+let drawn='';
+
+async function begin(){
+  priv=await S.importKey('jwk',st.jwk,EC,false,['deriveKey']);
+  topic='pc'+(await hex(room)).slice(0,40);
+  keys={};save();await draw();listen();
+}
+async function asOwner(s){role='owner';store='pc-owner';st=s;room=s.pub;open=null;await begin()}
+async function boot(){
+  if(!S){status('This page needs a secure https link.');return}
+  const own=read('pc-owner'), h=location.hash.slice(1)||(own?'':ROOM);
+  if(h.startsWith('mine-')){
+    history.replaceState(null,'',location.pathname);
+    let s;try{const j=JSON.parse(new TextDecoder().decode(un(h.slice(5))));const jwk={kty:'EC',crv:'P-256',x:j.x,y:j.y,d:j.d};await S.importKey('jwk',jwk,EC,false,['deriveKey']);
+      s={jwk,pub:b64(new Uint8Array([4,...un(j.x),...un(j.y)])),seen:[],last:null,convs:{}}}catch{}
+    if(s&&own&&own.pub!==s.pub&&!await ask('Replace the inbox on this device?','This browser already has another inbox. Its chats will be deleted from here.','Replace'))s=null;
+    if(s&&own?.pub!==s.pub)return asOwner(s);
+  }else if(h&&h!==own?.pub){
+    try{await S.importKey('raw',un(h),EC,false,[])}catch{show('start');status('That link is broken or cut short. Ask for the full link.');return}
+    role='guest';room=h;open=h;store='pc-guest-'+h.slice(-20);st=read(store)||await newId();return begin();
+  }
+  if(own)return asOwner(own);
+  show('start');
+}
+
+$('create').onclick=async()=>{status('');history.replaceState(null,'',location.pathname);await asOwner(await newId())};
+$('copy').onclick=()=>copy($('copy'),$('share').value,$('share'));
+$('copyKey').onclick=()=>copy($('copyKey'),$('key').value,$('key'));
+$('move').onclick=()=>{const{x,y,d}=st.jwk;$('key').value=location.origin+location.pathname+'#mine-'+b64(te.encode(JSON.stringify({x,y,d})));$('moveBox').hidden=!$('moveBox').hidden};
+$('fresh').onclick=async()=>{
+  if(await ask('Turn off this link?','Your current link stops working for you and every chat here is deleted from this browser. You get a new link. This cannot be undone.','Turn off and start again')){es.close();$('moveBox').hidden=true;await asOwner(await newId())}else draw();
+};
+$('back').onclick=()=>{open=null;draw()};
+$('lock').onclick=async()=>{
+  if(st.only)st.only=null;
+  else if(await ask('Lock to '+await nick(open)+'?','Check with them on X that this is the name they see. After this, everyone else is ignored. If they switch to another browser or phone they get a new name, and you must unlock first.','Lock'))st.only=open;
+  save();draw();
+};
+$('del').onclick=async()=>{
+  if(await ask('Delete this chat?','It is removed from this browser and cannot be brought back. The other person keeps their own copy.','Delete')){if(st.only===open)st.only=null;delete st.convs[open];if(role==='owner')open=null;drawn='';save()}
+  draw();
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();const t=$('text').value.trim();if(!t||$('send').disabled)return;
+  if(te.encode(t).length>MAXB){status('That message is too long. Split it into two.');return}
+  $('send').disabled=true;const to=open;
+  /* The sent message is shown once the relay sends it back, so what is on screen was really delivered. */
+  try{await post(to,{id:crypto.randomUUID(),text:t});$('text').value='';status('')}
+  catch(x){status(x.message==='busy'?'Too many messages for now. Wait a bit, then press Send again.':'Not sent. Check your network, then press Send again.')}
+  $('send').disabled=false;$('text').focus();
+};
+$('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('form').requestSubmit()}};
+addEventListener('hashchange',()=>location.reload());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role){draw();listen()}});
+boot();
+}
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <title>Private chat</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://ntfy.sh; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src wss://nos.lol wss://relay.primal.net wss://nostr.mom wss://relay.snort.social wss://offchain.pub; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f5f5f5);--soft:light-dark(#f0f0f0,#1f1f1f);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#dcdcdc,#333);--dot:#ff590d}
@@ -66,7 +66,7 @@ textarea{flex:1;font:inherit;padding:10px 16px;height:46px;max-height:140px;resi
       <div class="link"><input id="share" readonly aria-label="Link to send Adetona"><button id="copy" class="main">Copy</button></div>
       <p class="note">Made for Adetona. If anyone else opens it, they get their own separate chat and can't see his.</p>
       <p id="locked" class="note" hidden><b>Locked to one person.</b> Messages from anyone else are ignored.</p><div id="list"></div>
-      <p id="none">No messages yet. Keep this page, and check it at least every few hours.</p>
+      <p id="none">No messages yet. Keep this page, and check it every day.</p>
       <div class="row"><button id="move">Use on my other device</button><button id="fresh" hidden></button></div>
       <div id="moveBox" hidden><div class="link"><input id="key" readonly aria-label="Your private inbox link"><button id="copyKey">Copy</button></div><p class="note"><b>For you only. Never send this one to anybody.</b> Whoever has it can read your chats and reply as you.</p></div>
     </section>
@@ -75,9 +75,17 @@ textarea{flex:1;font:inherit;padding:10px 16px;height:46px;max-height:140px;resi
   </main>
   <form id="form" hidden><textarea id="text" rows="1" maxlength="1000" placeholder="Type a message" aria-label="Message"></textarea><button id="send" class="main">Send</button></form>
 </div>
+<script>/* @noble/secp256k1 3.3.0, MIT licence, (c) Paul Miller */
+var NOBLE=(()=>{var Y=Object.defineProperty;var At=Object.getOwnPropertyDescriptor;var Bt=Object.getOwnPropertyNames;var St=Object.prototype.hasOwnProperty;var vt=(t,n)=>{for(var e in n)Y(t,e,{get:n[e],enumerable:!0})},Tt=(t,n,e,r)=>{if(n&&typeof n=="object"||typeof n=="function")for(let s of Bt(n))!St.call(t,s)&&s!==e&&Y(t,s,{get:()=>n[s],enumerable:!(r=At(n,s))||r.enumerable});return t};var Rt=t=>Tt(Y({},"__esModule",{value:!0}),t);var zt={};vt(zt,{schnorr:()=>xt});var M=Object.freeze,A=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn,O=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n,nt=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,et=0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n,Ut=M({p:A,n:O,h:1n,a:0n,b:7n,Gx:nt,Gy:et}),m=32,$=t=>t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"&&t.BYTES_PER_ELEMENT===1,h=(t,n,e="")=>{if($(t)&&(n===void 0||t.length===n))return t;let r=$(t),s=n!==void 0?` of length ${n}`:"",c=r?`length=${t.length}`:`type=${typeof t}`,i=(e?`"${e}" `:"")+"expected Uint8Array"+s+", got "+c;throw r?new RangeError(i):new TypeError(i)},D=(t,n)=>{if(typeof t!="boolean")throw new TypeError(`"${n}" expected boolean, got type=${typeof t}`);return t},Vt=t=>Uint8Array.from(t),j=(t,n,e)=>Vt(h(t,e,n)),rt=(t,n)=>t.toString(16).padStart(n,"0"),Ot=Array.from({length:256},(t,n)=>rt(n,2)),st=t=>{let n=[],e="";for(let r of h(t))n.push(Ot[r]),n.length===4096&&(e+=n.join(""),n.length=0);return e+n.join("")},ot=t=>{let n="hex invalid";if(typeof t!="string")throw new TypeError(n);if(t.length%2||!/^[\da-f]*$/i.test(t))throw new RangeError(n);let e=new Uint8Array(t.length/2);for(let r=0,s=0;r<e.length;r++,s+=2){let c=t.charCodeAt(s),i=t.charCodeAt(s+1);e[r]=((c&15)+(c>>6)*9)*16+(i&15)+(i>>6)*9}return e},F=()=>{let t=globalThis?.crypto?.subtle;if(t)return t;throw new Error("crypto.subtle must be defined, consider polyfill")},R=(...t)=>{let n=0;for(let s of t)n+=h(s).length;let e=new Uint8Array(n),r=0;for(let s of t)e.set(s,r),r+=s.length;return e},C=(t=m)=>{if(typeof t!="number")throw new TypeError('"len" expected number, got '+typeof t);if(!Number.isSafeInteger(t)||t<0)throw new RangeError('"len" expected non-negative safe integer, got '+t);let n=globalThis?.crypto;if(typeof n?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined, consider polyfill");return n.getRandomValues(new Uint8Array(t))},Nt=BigInt,N=(t,n,e,r="bad number: out of range")=>{if(typeof t!="bigint")throw new TypeError("bad number: expected bigint, got "+typeof t);if(n<=t&&t<e)return t;throw new RangeError(r)},o=(t,n=A)=>(t%=n)>=0n?t:n+t,K=t=>o(t,O),_t=(t,n)=>{if(t===0n)throw new Error("invert: expected non-zero number");if(n<=1n)throw new Error("invert: expected modulus > 1, got "+n);let e=o(t,n),r=n,s=0n,c=1n;for(;e!==0n;){let a=r/e,u=r-e*a,d=s-c*a;r=e,e=u,s=c,c=d}if(r!==1n)throw new Error("invert: does not exist");return o(s,n)},ct=t=>{let n=Yt[t];if(typeof n!="function")throw new Error("hashes."+t+" not set");return n},L=(t,n,e)=>h(ct(t)(n,e),m,"digest"),q=async(t,n,e)=>h(await ct(t)(n,e),m,"digest");var I=t=>{if(t instanceof B)return t;throw new TypeError("Point expected")},X="bad point: not on curve",it=t=>o(o(t*t)*t+7n),Q=t=>N(t,0n,A),V=t=>N(t,1n,A),ft=t=>N(t,1n,O),Z=t=>!(t&1n),Pt=t=>Uint8Array.of(Z(t)?2:3),at=t=>{let n=it(V(t)),e=1n;for(let r=n,s=(A+1n)/4n;s>0n;s>>=1n)s&1n&&(e=e*r%A),r=r*r%A;if(o(e*e)!==n)throw new Error("sqrt invalid");return new B(t,Z(e)?e:o(-e),1n)},B=class t{static BASE;static ZERO;X;Y;Z;constructor(n,e,r){this.X=Q(n),this.Y=V(e),this.Z=Q(r),M(this)}static CURVE(){return Ut}static fromAffine(n){let{x:e,y:r}=n;return e===0n&&r===0n?T:new t(e,r,1n)}static fromBytes(n){h(n);let e=n.length,r=n[0],s=P(n,1,33);try{if(e===33&&(r===2||r===3)){let c=at(s);return r===3?c.negate():c}if(e===65&&r===4)return new t(s,P(n,33,65),1n).assertValidity()}catch{throw new Error(X)}throw new Error(X)}static fromHex(n){return t.fromBytes(ot(n))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(n){let{X:e,Y:r,Z:s}=this,{X:c,Y:i,Z:a}=I(n);return o(e*a)===o(c*s)&&o(r*a)===o(i*s)}is0(){return this.Z===0n}negate(){return new t(this.X,o(-this.Y),this.Z)}double(){return this.add(this)}add(n){let{X:e,Y:r,Z:s}=this,{X:c,Y:i,Z:a}=I(n),u=0n,d=7n,f=0n,E=0n,l=0n,_=o(d*3n),g=o(e*c),w=o(r*i),p=o(s*a),v=o(e+r),y=o(c+i);v=o(v*y),y=o(g+w),v=o(v-y),y=o(e+s);let b=o(c+a);return y=o(y*b),b=o(g+p),y=o(y-b),b=o(r+s),f=o(i+a),b=o(b*f),f=o(w+p),b=o(b-f),l=o(u*y),f=o(_*p),l=o(f+l),f=o(w-l),l=o(w+l),E=o(f*l),w=o(g+g),w=o(w+g),p=o(u*p),y=o(_*y),w=o(w+p),p=o(g-p),p=o(u*p),y=o(y+p),g=o(w*y),E=o(E+g),g=o(b*y),f=o(v*f),f=o(f-g),g=o(v*w),l=o(b*l),l=o(l+g),new t(f,E,l)}subtract(n){return this.add(I(n).negate())}multiply(n,e=!0){if(D(e,"safe"),!e&&n===0n)return T;if(ft(n),n===1n)return this;if(this.equals(U))return Gt(n).p;let r=T,s=T,c=this;for(let i=0;e?i<256:n>0n;i++)n&1n?r=r.add(c):e&&(s=s.add(c)),c=c.double(),n>>=1n;return r}multiplyUnsafe(n){return this.multiply(n,!1)}toAffine(){let{X:n,Y:e,Z:r}=this;if(r===0n)return{x:0n,y:0n};if(r===1n)return{x:n,y:e};let s=_t(r,A);if(o(r*s)!==1n)throw new Error("inverse invalid");return{x:o(n*s),y:o(e*s)}}assertValidity(){if(this.is0())throw new RangeError("bad point: ZERO");let{x:n,y:e}=this.toAffine();if(V(n),V(e),o(e*e)!==it(n))throw new RangeError(X);return this}toBytes(n=!0){D(n,"isCompressed");let{x:e,y:r}=this.assertValidity().toAffine(),s=x(e);return n?R(Pt(r),s):R(Uint8Array.of(4),s,x(r))}toHex(n){return st(this.toBytes(n))}},U=new B(nt,et,1n),T=new B(0n,1n,0n);B.BASE=U;B.ZERO=T;var Kt=(t,n,e)=>U.multiply(n,!1).add(t.multiply(e,!1)).assertValidity(),S=t=>Nt("0x"+(st(t)||"0")),P=(t,n,e)=>S(t.subarray(n,e)),x=t=>ot(rt(N(t,0n,2n**256n),m*2)),Zt=t=>{let n=S(h(t,m,"secret key"));return N(n,1n,O,"invalid secret key: outside of range")};var W="SHA-256",Yt={hmacSha256Async:async(t,n)=>{h(t,void 0,"key");let e=F(),r=j(n,"message");try{let s={name:"HMAC",hash:W,length:t.length*8},c=await e.importKey("raw",t,s,!1,["sign"]);return new Uint8Array(await e.sign("HMAC",c,r))}finally{r.fill(0)}},hmacSha256:void 0,sha256Async:async t=>new Uint8Array(await F().digest(W,h(t,void 0,"message"))),sha256:void 0};var It=t=>{if(t=t===void 0?C(48):t,h(t),t.length<48||t.length>1024)throw new RangeError("expected 48-1024b");let n=o(S(t),O-1n);return x(n+1n)},Xt=t=>n=>{let e=It(n);return{secretKey:e,publicKey:t(e)}};var ut=t=>Uint8Array.from("BIP0340/"+t,n=>n.charCodeAt(0)),k=(t,...n)=>{let e=L("sha256",ut(t));return L("sha256",R(e,e,...n))},H=(t,...n)=>q("sha256Async",ut(t)).then(e=>q("sha256Async",R(e,e,...n))),G=t=>{let n=Zt(t),e=U.multiply(n),{x:r,y:s}=e.assertValidity().toAffine(),c=Z(s)?n:K(-n),i=x(r);return{d:c,px:i}},z=t=>K(S(t)),lt=(...t)=>z(k("challenge",...t)),yt=async(...t)=>z(await H("challenge",...t)),ht=t=>G(t).px,jt=Xt(ht),dt=(t,n,e)=>{let r=j(t,"message"),{px:s,d:c}=G(n);return{m:r,px:s,d:c,a:j(e,"auxRand",m)}},gt=t=>{let n=z(t);if(n===0n)throw new Error("sign failed: k is zero");let{px:e,d:r}=G(x(n));return{rx:e,k:r}},wt=(t,n,e,r)=>R(n,x(K(t+e*r))),pt="invalid signature produced",kt=(t,n,e=C(m))=>{let{m:r,px:s,d:c,a:i}=dt(t,n,e),a=x(c^S(k("aux",i))),{rx:u,k:d}=gt(k("nonce",a,s,r)),f=wt(d,u,lt(u,s,r),c);if(!bt(f,r,s))throw new Error(pt);return f},Ht=async(t,n,e=C(m))=>{let{m:r,px:s,d:c,a:i}=dt(t,n,e),a=x(c^S(await H("aux",i))),{rx:u,k:d}=gt(await H("nonce",a,s,r)),f=wt(d,u,await yt(u,s,r),c);if(!await Et(f,r,s))throw new Error(pt);return f},Mt=(t,n)=>t instanceof Promise?t.then(n):n(t),mt=(t,n,e,r)=>{let s=h(t,64,"signature"),c=h(n,void 0,"message"),i=h(e,m,"publicKey"),a,u,d,f;try{let E=S(i);a=at(E),u=V(P(s,0,m)),d=ft(P(s,m,64)),f=R(x(u),i,c)}catch{return!1}return Mt(r(f),E=>{try{let{x:l,y:_}=Kt(a,d,K(-E)).toAffine();return!(!Z(_)||l!==u)}catch{return!1}})},bt=(t,n,e)=>mt(t,n,e,lt),Et=async(t,n,e)=>mt(t,n,e,yt),xt=M({keygen:jt,getPublicKey:ht,sign:kt,verify:bt,signAsync:Ht,verifyAsync:Et}),Ct=()=>{let t=[],n=U,e=n;for(let r=0;r<33;r++){e=n,t.push(e);for(let s=1;s<128;s++)e=e.add(n),t.push(e);n=e.double()}return t},J,tt=(t,n)=>{let e=n.negate();return t?e:n},Gt=t=>{let n=J||(J=Ct()),e=T,r=U;for(let s=0;s<33;s++){let c=Number(t&255n);t>>=8n,c>128&&(c-=256,t+=1n);let i=s*128,a=i+Math.abs(c)-1,u=s%2!==0,d=c<0;c===0?r=r.add(tt(u,n[i])):e=e.add(tt(d,n[a]))}if(t!==0n)throw new Error("invalid wnaf");return{p:e,f:r}};return Rt(zt);})();
+/*! Bundled license information:
+
+@noble/secp256k1/index.js:
+  (*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
+*/
+</script>
 <script>
 {
-const OWNER='Chinonso', GUEST='Adetona', ROOM='BC_QvxaIk5MZ3rY-_gpnZbzqiXTsHTExN9kdEMtjhnXiGxNtjw5LRno646eDd4SVxN5R2pjQQ-w9aKEJMUIjlEk', RELAY='https://ntfy.sh/', MAXB=2400;
+const OWNER='Chinonso', GUEST='Adetona', ROOM='BC_QvxaIk5MZ3rY-_gpnZbzqiXTsHTExN9kdEMtjhnXiGxNtjw5LRno646eDd4SVxN5R2pjQQ-w9aKEJMUIjlEk', RELAYS=['nos.lol', 'relay.primal.net', 'nostr.mom', 'relay.snort.social', 'offchain.pub'], KIND=30078, DAYS=7, MAXB=2400;
 const $=id=>document.getElementById(id), te=new TextEncoder(), S=crypto.subtle;
 const EC={name:'ECDH',namedCurve:'P-256'};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -88,7 +96,7 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{canSave=
 const drop=k=>{try{localStorage.removeItem(k)}catch{}};
 
 /* st: {jwk, pub, seen:[], last, convs:{peerPub:{msgs:[{id,me,text,at}],unread}}} */
-let role, store, st, room, topic, priv, open=null, es, timer, keys={};
+let role, store, st, room, topic, priv, open=null, socks={}, got=new Set(), waits={}, run=0, keys={};
 
 const hex=async s=>[...new Uint8Array(await S.digest('SHA-256',te.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const names={};
@@ -106,8 +114,22 @@ const save=()=>write(store,st);
 async function post(peer,msg){
   const d=role==='owner'?'out':'in', p=role==='owner'?peer:st.pub, iv=crypto.getRandomValues(new Uint8Array(12));
   const c=await S.encrypt({name:'AES-GCM',iv,additionalData:te.encode(d+p)},await keyFor(peer),te.encode(JSON.stringify(msg)));
-  const r=await fetch(RELAY+topic,{method:'POST',body:JSON.stringify({v:1,d,p,iv:b64(iv),c:b64(c)})});
-  if(!r.ok)throw new Error(r.status===429?'busy':'relay');
+  await publish(JSON.stringify({v:1,d,p,iv:b64(iv),c:b64(c)}));
+}
+/* Each message goes out as a Nostr event signed with a one-time key, so relays can't link messages by author. */
+async function publish(content){
+  const sk=crypto.getRandomValues(new Uint8Array(32)), h=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const now=Math.floor(Date.now()/1000), pubkey=h(NOBLE.schnorr.getPublicKey(sk));
+  const tags=[['d',h(crypto.getRandomValues(new Uint8Array(16)))],['t',topic],['expiration',String(now+DAYS*86400)]];
+  const id=await hex(JSON.stringify([0,pubkey,now,KIND,tags,content]));
+  const sig=h(await NOBLE.schnorr.signAsync(Uint8Array.from(id.match(/../g),x=>parseInt(x,16)),sk));
+  const ev={id,pubkey,created_at:now,kind:KIND,tags,content,sig};
+  await new Promise((ok,no)=>{
+    const end=setTimeout(()=>{delete waits[id];no(new Error('relay'))},12000);
+    waits[id]={raw:JSON.stringify(['EVENT',ev]),ok:()=>{clearTimeout(end);setTimeout(()=>delete waits[id],15000);ok()}};
+    for(const w of Object.values(socks))if(w.readyState===1)w.send(waits[id].raw);
+  });
+  got.add(id);queue=queue.then(async()=>{await receive({message:content,time:now});save();await draw()});
 }
 async function receive(e){
   try{
@@ -120,25 +142,39 @@ async function receive(e){
     if(typeof m.text!=='string'||typeof m.id!=='string'||st.seen.includes(m.id))return;
     const me=(o.d==='out')===(role==='owner');
     const c=st.convs[peer]??={msgs:[],unread:false};
-    c.msgs.push({id:m.id,me,text:m.text.slice(0,1000),at:e.time*1000});
+    c.msgs.push({id:m.id,me,text:m.text.slice(0,1000),at:Math.min(Number.isFinite(m.at)?m.at:e.time*1000,Date.now())});c.msgs.sort((a,b)=>a.at-b.at);
     if(!me&&(open!==peer||document.hidden))c.unread=true;
     st.seen.push(m.id);st.seen=st.seen.slice(-1000);
   }catch{/* not for us, or junk posted by a stranger */}
 }
 let queue=Promise.resolve();
 function listen(){
-  clearTimeout(timer);es?.close();
-  const mine=es=new EventSource(RELAY+topic+'/sse?since='+encodeURIComponent(st.last||'all'));
-  mine.onopen=()=>{if(mine===es)status('')};
-  mine.onmessage=ev=>{
-    queue=queue.then(async()=>{
-      if(mine!==es)return;
-      let e;try{e=JSON.parse(ev.data)}catch{return}
-      if(e.event!=='message')return;
-      await receive(e);st.last=e.id;save();await draw();
-    });
+  const mine=++run;
+  for(const w of Object.values(socks))w.close();
+  socks={};
+  for(const h of RELAYS)join(h,mine,2000);
+}
+function join(h,mine,wait){
+  if(mine!==run)return;
+  let w;try{w=new WebSocket('wss://'+h)}catch{return}
+  socks[h]=w;
+  w.onopen=()=>{
+    if(mine!==run)return;wait=2000;status('');
+    w.send(JSON.stringify(['REQ','chat',{kinds:[KIND],'#t':[topic],since:Math.floor(Date.now()/1000)-DAYS*86400,limit:500}]));
+    for(const x of Object.values(waits))w.send(x.raw);
   };
-  mine.onerror=()=>{if(mine!==es)return;mine.close();status('Reconnecting…');timer=setTimeout(listen,3000)};
+  w.onmessage=x=>{
+    if(mine!==run)return;
+    let d;try{d=JSON.parse(x.data)}catch{return}
+    if(d[0]==='OK'&&d[2]===true)return waits[d[1]]?.ok();
+    const e=d[0]==='EVENT'&&d[2];if(!e||got.has(e.id))return;got.add(e.id);
+    queue=queue.then(async()=>{if(mine!==run)return got.delete(e.id);await receive({message:e.content,time:e.created_at});save();await draw()});
+  };
+  w.onclose=()=>{
+    if(mine!==run)return;
+    if(!Object.values(socks).some(s=>s.readyState<2))status('Reconnecting…');
+    setTimeout(()=>join(h,mine,Math.min(wait*2,60000)),wait);
+  };
 }
 const status=t=>{$('status').textContent=t;$('status').hidden=!t};
 
@@ -179,7 +215,7 @@ async function draw(){
   const me=await nick(role==='owner'?open:st.pub);
   head(role==='owner'?me:OWNER,'Private, locked on both ends');
   $('hello').textContent=role==='owner'?'Replies reach them when they open the same link again in the same browser.':
-    `Hi ${GUEST}, this chat is for you. Only you and ${OWNER} can read it. You appear as “${me}”. To see the reply, come back to this same link in this same browser within 12 hours.`+(canSave?'':' Your browser is not saving this chat, so keep the page open.');
+    `Hi ${GUEST}, this chat is for you. Only you and ${OWNER} can read it. You appear as “${me}”. To see the reply, come back to this same link in this same browser within a few days.`+(canSave?'':' Your browser is not saving this chat, so keep the page open.');
   $('lockRow').hidden=role!=='owner';$('lock').textContent=st.only?'Unlock, allow others':'Only allow this person';
   const sig=open+c.msgs.length+(c.msgs.at(-1)?.id||'');
   if(sig===drawn)return;drawn=sig;
@@ -191,12 +227,12 @@ async function draw(){
   }));
   $('main').scrollTop=$('main').scrollHeight;
 }
-let drawn='';
+let drawn='', pend=null;
 
 async function begin(){
   priv=await S.importKey('jwk',st.jwk,EC,false,['deriveKey']);
   topic='pc'+(await hex(room)).slice(0,40);
-  keys={};save();await draw();listen();
+  keys={};got=new Set();save();await draw();listen();
 }
 async function asOwner(s){role='owner';store='pc-owner';st=s;room=s.pub;open=null;await begin()}
 async function boot(){
@@ -221,7 +257,7 @@ $('copy').onclick=()=>copy($('copy'),$('share').value,$('share'));
 $('copyKey').onclick=()=>copy($('copyKey'),$('key').value,$('key'));
 $('move').onclick=()=>{const{x,y,d}=st.jwk;$('key').value=location.origin+location.pathname+'#mine-'+b64(te.encode(JSON.stringify({x,y,d})));$('moveBox').hidden=!$('moveBox').hidden};
 $('fresh').onclick=async()=>{
-  if(await ask('Turn off this link?','Your current link stops working for you and every chat here is deleted from this browser. You get a new link. This cannot be undone.','Turn off and start again')){es.close();$('moveBox').hidden=true;await asOwner(await newId())}else draw();
+  if(await ask('Turn off this link?','Your current link stops working for you and every chat here is deleted from this browser. You get a new link. This cannot be undone.','Turn off and start again')){$('moveBox').hidden=true;await asOwner(await newId())}else draw();
 };
 $('back').onclick=()=>{open=null;draw()};
 $('lock').onclick=async()=>{
@@ -237,9 +273,10 @@ $('form').onsubmit=async e=>{
   e.preventDefault();const t=$('text').value.trim();if(!t||$('send').disabled)return;
   if(te.encode(t).length>MAXB){status('That message is too long. Split it into two.');return}
   $('send').disabled=true;const to=open;
-  /* The sent message is shown once the relay sends it back, so what is on screen was really delivered. */
-  try{await post(to,{id:crypto.randomUUID(),text:t});$('text').value='';status('')}
-  catch(x){status(x.message==='busy'?'Too many messages for now. Wait a bit, then press Send again.':'Not sent. Check your network, then press Send again.')}
+  /* Shown only after a relay confirms it, so what is on screen was really stored. */
+  try{if(pend?.t!==t||pend.to!==to)pend={t,to,id:crypto.randomUUID(),at:Date.now()};
+    await post(to,{id:pend.id,text:t,at:pend.at});pend=null;$('text').value='';status('')}
+  catch(x){status('Not sent. Check your network, then press Send again.')}
   $('send').disabled=false;$('text').focus();
 };
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('form').requestSubmit()}};

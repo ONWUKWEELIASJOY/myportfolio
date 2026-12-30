@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace by Joy Chinonso Elias</title>
+<meta name="description" content="Trace helps bank teams solve disputed transfers. AI reads the complaint, rules check the records and a person decides.">
+<link rel="canonical" href="https://chinonso.tech/trace/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://chinonso.tech/trace/">
+<meta property="og:title" content="Trace: find out where the money went">
+<meta property="og:description" content="A fintech prototype for disputed bank transfers, designed by Joy Chinonso Elias.">
+<meta property="og:image" content="https://chinonso.tech/trace/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://chinonso.tech/trace/preview.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0e0f0d;--soft:#50545f;--line:#e4e5e2;--tint:#f6f7f4;--blue:#2549ed;--lime:#c4ff78;--amber:#8a4b00;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}h1,h2,h3{font-weight:500;letter-spacing:-.018em;line-height:1.2;text-wrap:balance}h2{font-size:24px}h3{font-size:17px;letter-spacing:0}
+p{max-width:64ch}small,.soft{color:var(--soft)}small{font-size:14px}.w{width:min(1200px,100% - 40px);margin-inline:auto}
+button,select{font:inherit;color:inherit;min-height:44px;cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}
+.b{font-weight:500;padding:9px 22px;border-radius:24px;border:1px solid #d3d5cf;background:#fff;color:var(--ink)}.b:hover{background:var(--tint)}.b.go{background:var(--blue);border-color:var(--blue);color:#fff}.b.go:hover{background:#1a37c4}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line)}.top{display:flex;align-items:stretch;gap:0 40px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:3px;font-size:25px;font-weight:600;letter-spacing:-.04em;padding-block:14px}.logo i{width:5px;height:20px;background:var(--lime);transform:skew(-24deg)}.logo i:nth-child(3){margin-right:8px}
+.old{}nav{display:flex;gap:2px;align-self:center;background:#7878801f;border-radius:14px;padding:3px}nav button{border:0;background:none;padding:0 18px;min-height:44px;border-radius:11px;color:#3c3f48;font-weight:500;font-size:15px;transition:background .25s}nav button:hover{color:var(--ink)}nav [aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 3px 8px #0000001f,0 1px 1px #0000000a}
+.demo{margin-left:auto;align-self:center}
+@media(max-width:760px){.demo{display:none}}@media(max-width:560px){nav{width:100%;margin-bottom:12px}nav button{flex:1 1 auto;padding:0 6px}.logo{padding-block:12px 8px}}
+</style>
+<header><div class="w top"><div class="logo"><i></i><i></i><i></i>Trace</div>
+<nav aria-label="Pages"><button data-go="cases">Cases</button><button data-go="try">Try a complaint</button><button data-go="how">How it works</button></nav><small class="demo">Demo with invented data</small></div></header>
+<main>
+<div id="v-cases">
+<style>
+.sea{position:relative;overflow:hidden;background:#fff}.sea canvas{position:absolute;inset:0;width:100%;height:100%}.sea>.w{position:relative}
+.hi{text-align:center;padding-block:clamp(52px,9vw,112px) clamp(44px,7vw,84px)}.hi h1{font-size:clamp(40px,7.4vw,84px);letter-spacing:-.045em;line-height:1.02}.hi p{margin:20px auto 0;font-size:clamp(17px,1.8vw,21px);color:var(--soft);max-width:46ch;text-wrap:balance}.hi .row{justify-content:center;margin-top:30px}.hi .b{min-height:50px;padding-inline:26px}
+.ask{display:flex;align-items:center;gap:14px;margin:clamp(40px,6vw,68px) auto 0;width:min(620px,100%);text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 20px;font-size:17px;font-weight:500}.ask:hover{border-color:#8b8f86}.ask i{flex:none;width:10px;height:22px;background:var(--lime);margin-left:-8px;animation:bl 1.1s steps(1) infinite}.ask small{margin-left:auto;white-space:nowrap;color:var(--blue)}@keyframes bl{50%{opacity:0}}
+.wash .pg h1+p{color:#23283a}
+#work,.wash{background:radial-gradient(38% 520px at 58% 60px,#3f63f5c9,#3f63f500),radial-gradient(34% 460px at 8% 30%,#8fb0ffcc,#8fb0ff00),radial-gradient(36% 520px at 96% 42%,#7f9cffc4,#7f9cff00),radial-gradient(30% 380px at 38% 78%,#d9ffab9e,#d9ffab00),radial-gradient(44% 480px at 82% 96%,#a9c0ffb8,#a9c0ff00),#e3ebff}
+.card{position:relative;background:linear-gradient(155deg,#ffffffd4,#ffffffa3 55%,#ffffffbd);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border-radius:32px;padding:clamp(20px,2.2vw,28px);box-shadow:inset 0 0 0 1px #ffffffb8,inset 0 1.5px 1px #fff,inset 0 -1px 1px #ffffff80,0 1px 2px #1b2f7a14,0 22px 50px -12px #1b2f7a3d}
+.in{background:#ffffff9e;border-radius:22px;box-shadow:inset 0 0 0 1px #ffffffa6}.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;background:linear-gradient(160deg,var(--a),var(--z));box-shadow:inset 0 1px 1px #ffffff80,0 3px 8px #1b2f7a2e}.av svg{width:20px;height:20px}
+@media(max-width:560px){.ask small{display:none}}
+.app{display:grid;grid-template-columns:286px minmax(0,1fr) 322px;gap:18px;padding-block:clamp(26px,4vw,52px) 76px;align-items:stretch}.det,.core,.side{display:contents}
+.list.card{padding:18px 12px 14px}.list h2{font-size:20px;font-weight:600;padding:4px 10px 12px}.list button{display:grid;grid-template-columns:42px 1fr auto;gap:0 12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:20px;line-height:1.3;transition:background .2s}
+.list button:hover{background:#ffffff70}.list [aria-pressed=true],.list [aria-pressed=true]:hover{background:#ffffffeb;box-shadow:0 6px 18px #1b2f7a24}.list b{font-weight:600;font-size:15px;display:block}.list small{font-size:13.5px;color:#4a4f5c}.list button>span:last-child{font-variant-numeric:tabular-nums;font-weight:500;font-size:15px}
+.det .t{font-weight:600;font-size:clamp(27px,2.9vw,35px);letter-spacing:-.028em;line-height:1.13;margin-top:10px;max-width:22ch}
+.quote{margin-top:16px;color:#2f333d;font-size:16px;padding:14px 18px;border-radius:22px 22px 22px 7px;background:#ffffffc7;box-shadow:inset 0 0 0 1px #fff;width:fit-content}.quote small{display:block;color:#4a4f5c}
+.sum{margin-top:28px}.sum>p{font-size:15px;color:#4a4f5c}.sum>p b{color:var(--ink);font-weight:600}
+.bar{display:flex;gap:4px;height:52px;margin-top:12px;padding:5px;border-radius:20px;background:#ffffff8c;box-shadow:inset 0 1px 3px #1b2f7a24}.bar i{border-radius:15px;box-shadow:inset 0 1px 1px #ffffff80;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);min-width:10px}
+.back{background:var(--lime)}.there{background:linear-gradient(180deg,#4468ff,#2549ed)}.mid{background:repeating-linear-gradient(-45deg,#fff 0 6px,#cfd1cb 6px 8px);box-shadow:inset 0 0 0 1.5px #8b8f86}.extra{background:#e5796f}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.key div{display:grid;grid-template-columns:12px 1fr;gap:2px 9px;align-items:center;padding:14px 16px;background:#ffffff9e;border-radius:22px;box-shadow:inset 0 0 0 1px #ffffffa6}.key i{width:12px;height:12px;border-radius:50%}.key span{font-size:14px;color:#4a4f5c}.key strong{grid-column:1/-1;font-size:25px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+.new{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:18px}.new .b{background:#ffffffd9;border-color:#fff;color:var(--blue);font-weight:600;box-shadow:0 4px 14px #1b2f7a1f;min-height:50px}
+.ans h2{margin-top:8px;font-size:clamp(23px,2.2vw,27px)}.ans h2{font-weight:600}.ans .b{width:100%;min-height:52px;border-radius:26px;font-weight:600;box-shadow:inset 0 1px 1px #ffffff59,0 10px 22px -6px #2549ed8c}.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.qa button{border:0;border-radius:22px;background:#ffffff9e;box-shadow:inset 0 0 0 1px #ffffffa6;padding:14px 8px 12px;display:grid;justify-items:center;gap:8px;font-size:14px;font-weight:500}.qa button:hover{background:#fff}.qa .av{background:#fff;color:var(--blue)}.ans p{margin-top:10px}.ans .row{margin-top:20px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#7a4200;background:#ffedcf;border-radius:20px;padding:6px 13px}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#e38a12}.ok .st{color:#16320a;background:var(--lime)}.ok .st::before{background:#2c6b12}
+#done:empty{display:none}#done{color:var(--ink);font-weight:500}
+.recs{padding-bottom:12px}.recs h2,.tl{padding-inline:2px}.recs h2{font-weight:600;font-size:22px}.tl{list-style:none;margin:8px 0 0}.tl li{display:grid;grid-template-columns:42px 1fr auto;gap:0 14px;align-items:center;padding:12px 0;position:relative}.tl li+li::before{content:"";position:absolute;top:0;left:56px;right:0;height:1px;background:#3c3c4324}.tl b{font-weight:600;font-size:15.5px;display:block;line-height:1.35}.tl small{font-size:13.5px;color:#4a4f5c}.tl strong{font-weight:600;font-variant-numeric:tabular-nums}.tl mark{background:var(--lime);border-radius:9px;padding:2px 8px;font-size:12.5px;font-weight:600;margin-left:7px;white-space:nowrap}
+.recs{grid-column:1/-1;order:3}.ans{order:2;display:flex;flex-direction:column;align-items:flex-start}.ans .row{margin-top:auto;padding-top:22px;width:100%}.list{display:flex;flex-direction:column}#list{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:2px}
+@media(min-width:1121px){.recs.card{padding-bottom:26px}.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:16px;padding:0}.tl li{grid-template-columns:1fr auto;align-content:start;gap:14px 8px;padding:18px;border-radius:24px;background:#ffffff9e;box-shadow:inset 0 0 0 1px #ffffffa6}.tl li+li::before{display:none}.tl li>div{grid-row:2;grid-column:1/-1}.tl li>strong{grid-row:1;grid-column:2;font-size:17px}}
+@media(max-width:1120px){.app{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.list{grid-column:1/-1}.list.card{padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.list h2{display:none}.list{display:block}#list{display:flex;flex-direction:row;justify-content:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:none}.list button{flex:none;width:auto;scroll-snap-align:center;background:#ffffff94;box-shadow:inset 0 0 0 1px #ffffffb3;padding-right:18px}}
+@media(max-width:680px){.app{grid-template-columns:minmax(0,1fr)}}
+.facts{text-align:center;padding-block:clamp(56px,8vw,100px)}.facts h2{font-size:clamp(29px,4vw,46px);letter-spacing:-.035em}.facts>p{margin:12px auto 0;color:var(--soft);font-size:18px}.facts dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px}.facts dl div{padding:4px 14px;border-left:1px solid var(--line);display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dl div:first-child{border:0}.facts dd{font-size:clamp(29px,3.6vw,42px);letter-spacing:-.035em;color:var(--ink);line-height:1.2}.facts dt{font-weight:400;color:var(--soft);font-size:15px}
+@media(max-width:620px){.facts dl{grid-template-columns:1fr 1fr;gap:26px 0}.facts dl div:nth-child(3){border:0}}
+</style>
+<section class="sea"><canvas data-wave aria-hidden="true"></canvas><div class="w hi"><h1>Find out where<br>the money went.</h1><p>Trace helps bank teams solve disputed transfers. AI reads the complaint, rules check the records and a person decides.</p>
+<div class="row"><button class="b go" id="open">Open a case</button><button class="b" id="toHow">See how it works</button></div>
+<button class="ask" id="ask"><span>Una don debit me two times</span><i></i><small>Try this complaint</small></button></div></section>
+<div id="work"><div class="w app"><aside class="list card"><h2>Cases to review</h2><div id="list"></div></aside>
+<div class="det"><div class="core"><section class="card"><small id="ref"></small><h2 class="t" id="story"></h2><p class="quote" id="say"></p>
+<div class="sum" aria-live="polite"><p id="left"></p><div class="bar" id="bar"><i class="back"></i><i class="extra"></i><i class="mid"></i><i class="there"></i></div><div class="key" id="key"></div></div>
+<div class="new"><button class="b" id="late"></button><small id="hint"></small></div>
+</section>
+<section class="card recs"><h2>What the records say</h2><ol class="tl" id="tl"></ol></section></div><div class="side"><section class="card ans" id="box" aria-live="polite"><div class="st" id="st"></div><h2 id="plain"></h2><p id="why"></p><div class="row"><button class="b go" id="agree">Agree with this step</button><div class="qa"><button id="spec"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>Send to specialist</button><button id="copy"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg></span>Copy report</button></div></div><p id="done" role="status"></p><p><small>Trace only suggests. A person decides, and no money moves from here.</small></p></section></div></div></div></div>
+<section class="sea"><canvas data-wave aria-hidden="true"></canvas><div class="w facts"><h2>Small enough to explain. Built to be checked.</h2><p>Every number here comes from this demo, not from a real bank.</p><dl><div><dt>Sample cases</dt><dd id="f1"></dd></div><div><dt>Sentences it learned from</dt><dd id="f2"></dd></div><div><dt>Test messages sorted right</dt><dd id="f3"></dd></div><div><dt>Money it can move</dt><dd>₦0</dd></div></dl></div></section>
+</div>
+
+<div id="v-try" class="wash" hidden>
+<style>
+.pg{padding-block:clamp(32px,5vw,60px) 72px}.pg h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em;line-height:1.05;max-width:24ch}.pg h1+p{margin-top:12px;color:var(--soft);font-size:17px}
+.try{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:32px;align-items:start}@media(max-width:820px){.try{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:132px;font:inherit;font-size:19px;color:inherit;background:#ffffffd1;border:1px solid #fff;border-radius:22px;padding:18px 20px;resize:vertical;margin-top:10px}
+.ex{margin-top:12px}.ex button{font-size:15px;border:0;background:#ffffffc7;border-radius:22px;padding:8px 16px}.ex button:hover{background:#fff}
+.res h2{font-size:30px;margin:4px 0 8px}.m{display:grid;grid-template-columns:1fr 46px;gap:4px 12px;margin-top:14px;font-size:15px}.m span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}.m i{grid-column:1/-1;height:10px;border-radius:5px;background:linear-gradient(var(--lime),var(--lime)) no-repeat 0/var(--p) 100%,#edf1ed}
+.score{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:12px 48px;align-items:center}.score b{font-size:clamp(46px,7vw,72px);font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--ink)}@media(max-width:620px){.score{grid-template-columns:1fr}}
+details{margin-top:22px}summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:44px;padding-top:9px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 14px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft)}.miss td:last-child{color:var(--red);font-weight:500}
+</style>
+<div class="w pg"><h1>See how Trace reads a complaint</h1><p>Type it the way a customer would, in English or Pidgin. It stays on this page.</p>
+<div class="try"><div class="card"><label for="msg"><small>Customer message</small></label><textarea id="msg" maxlength="400"></textarea><div class="row ex" id="ex"></div></div><div class="res card" id="res" aria-live="polite"></div></div>
+<div class="card" style="margin-top:18px"><div class="score" style="margin:0"><b id="hit"></b><p id="hitp"></p></div><details><summary>See every test message</summary><table><thead><tr><th>Message</th><th>Should be</th><th>Trace said</th></tr></thead><tbody id="tests"></tbody></table></details></div></div>
+</div>
+
+<div id="v-how" class="wash" hidden>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}.steps svg{width:44px;height:44px;display:block;margin-bottom:14px}.steps p{margin-top:6px;color:#444955}@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.part{margin-top:18px;display:grid;grid-template-columns:1fr 2.1fr;gap:22px 56px}@media(max-width:820px){.part{grid-template-columns:minmax(0,1fr)}}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}dt{font-weight:500}dd{color:var(--soft)}@media(max-width:560px){dl{grid-template-columns:1fr}}
+.wk{list-style:none;padding:0}.wk li{display:grid;grid-template-columns:76px 1fr;gap:4px 20px;padding-bottom:26px}.wk b{font-weight:500;color:var(--blue)}.wk p{margin-top:4px;color:var(--soft)}@media(max-width:560px){.wk li{grid-template-columns:1fr}}
+.no{padding-left:20px}.no li{margin-bottom:10px;max-width:64ch}
+</style>
+<div class="w pg"><h1>AI reads the message. Rules check the money. A person decides.</h1>
+<div class="steps"><div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="#0e0f0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h30v21H20l-8 7v-7H7z" fill="#c4ff78"/><path d="M14 17h16M14 23h9"/></svg><h3>AI sorts the complaint</h3><p>A small language model works out what the customer is upset about. If it isn't sure, it hands the message to a person. If the message mentions fraud, it goes straight to the security team.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="#0e0f0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="28" height="32" rx="4" fill="#c4ff78"/><path d="m14 16 3 3 5-6M26 16h5M14 28l3 3 5-6M26 28h5"/></svg><h3>Rules check the records</h3><p>Fixed rules compare what left the account, what came back and what reached the other bank. The same records always give the same answer, so every suggestion can be explained.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="#0e0f0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="14" r="8" fill="#c4ff78"/><path d="M7 38c1-9 7-13 15-13s14 4 15 13z" fill="#c4ff78"/></svg><h3>A person makes the call</h3><p>Trace suggests the next step in plain words. It cannot refund, block or send money. A wrong guess by the AI never changes the money check.</p></div></div>
+<section class="part card"><h2>Bank words, made simple</h2><dl id="gl"></dl></section>
+<section class="part card"><h2>How a bank could test it in 30 days</h2><ol class="wk">
+<li><b>Week 1</b><div><h3>Follow one real case from start to finish</h3><p>Sit with a payments engineer and a dispute officer. Note which records the bank trusts most, how long a case takes today and how often a wrong refund happens. Get approval to use a small set of old cases with names removed.</p></div></li>
+<li><b>Week 2</b><div><h3>Replay old, closed cases</h3><p>Connect to copies of the records, read only. Show Trace only what was known at the time, then compare its advice with what turned out to be true. Check English and Pidgin separately.</p></div></li>
+<li><b>Week 3</b><div><h3>Run quietly beside the team</h3><p>Staff work as normal while Trace makes its own suggestions in the background. Independent reviewers score both. Log every record, rule and decision, and limit who can see them.</p></div></li>
+<li><b>Week 4</b><div><h3>Decide with numbers</h3><p>Compare time per case, sorting accuracy and wrong refund suggestions per 1,000 cases. Investigate any unsafe suggestion before going further. Count savings only after taking off the cost of running it.</p></div></li></ol></section>
+<section class="part card"><h2>What this demo does not do</h2><ul class="no"><li>It is not connected to any bank, and every person, amount and record is invented.</li><li>The complaints it learned from were written for this demo. Real customers will say things it has never seen.</li><li>It does not check identity, detect fraud or approve payments.</li><li>It handles one currency and one transfer at a time. A real version needs secure access, audit records and testing with the bank's own data.</li></ul></section></div>
+</div>
+</main>
+<style>footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px;color:var(--soft)}footer .w{display:flex;gap:6px 28px;flex-wrap:wrap;justify-content:space-between}</style>
+<footer><div class="w"><span>Designed by Joy Chinonso Elias, <a href="https://chinonso.tech">chinonso.tech</a></span><span>Prototype built with AI. Invented data, no bank connection.</span></div></footer>
+
+<script id="logic">
+// ---------- 1. The complaint sorter (naive Bayes on single words and word pairs) ----------
+const TRAIN={
+"Charged twice":`you charged my account twice|two debits for the same payment|money comot two times|double charge for one transfer|I paid once but was debited twice|same amount deducted twice|one payment two alerts|the debit is duplicated|you removed my money twice|my account shows a double debit|una don debit me two times|I got two debit alerts for one transfer|why did you take the money twice|bank remove my money two times|the app charged me 2 times|same transfer was deducted again|I only sent it once but it went out twice|duplicate transaction on my account|I see two of the same transaction|they deducted 5000 twice|you people debited me double|na one time I send am but una debit me twice|double debit on my statement|my card was charged two times at the shop|POS charged me twice|I pressed send once and two payments left|the same payment is showing twice|second debit was not from me pressing again|una comot the money again after the first one|please check I was billed twice|repeated debit for the same transfer|I have been debited more than once|two times dem don remove my money|double deduction this morning|the transfer repeated itself|I paid for data once and got charged twice|it took the amount two times|one transfer two deductions|charged me again for the same thing|twice the money was removed`,
+"Money not received":`recipient did not receive the money|beneficiary has not been credited|sender debited but receiver has no credit|my friend never see the money|money no enter the other account|transfer successful but recipient got nothing|it has not reached her account|the receiver is still waiting|payment sent but nothing received|he has not seen the alert|money never enter|she never receive the transfer|my brother no see alert|I sent money to my mum and she did not get it|the person I sent to has not received it|the money has not entered his account|transfer says successful but no credit|they said they have not seen my payment|the seller is yet to receive the money|my landlord has not got the transfer|e never enter her account|the other bank says nothing came in|where is the money I sent to my sister|it shows sent but she got nothing|no alert on his side|money still never reach am|beneficiary bank cannot find the transfer|customer no see the money I send|I transferred since morning and it has not arrived|the money don leave my account but e no reach|receiver never got credited|the transfer is not reflecting on her side|he is saying he has not been paid|my vendor did not get the payment|abeg the money no drop for him account|the money is hanging it did not deliver|only part of the money reached him|she received less than I sent|dem never see the credit|the account I sent to is still empty`,
+"Wants a refund":`my transfer failed where is my refund|please return my funds|reverse the failed payment|no reversal yet|my money has not come back|I need a refund|when will you reverse my debit|transaction failed please refund|send my money back|still waiting for a reversal|I did not get my refund|I have not received my refund|abeg return my money|una never reverse my money|the payment declined but I was debited|failed transaction and my money is gone|give me back my money|when is my reversal coming|transfer no go through but una debit me|it said failed but the money left my account|please reverse this|I want my money back|refund me please|the reversal is taking too long|you promised to refund in 24 hours|my refund has not shown|transaction was unsuccessful but I was charged|network error and my money was deducted|the airtime failed return the money|POS declined but debit alert came|ATM did not pay me but debited my account|e fail but una no return my money|refund my failed transfer|how long does a reversal take|I am waiting for my money to be returned|cancelled transfer but no refund|bill payment failed and no refund|reverse my money abeg|my own money never come back|the transfer bounced and I need it back`,
+"Unexpected charge":`you took more than I sent|what is this extra 50 naira|why was a fee removed|I was charged a transfer fee|there is a strange charge on my account|what is stamp duty|why are your charges so high|you removed extra money|wetin be this charge|una dey remove small small money|SMS charges again|maintenance fee deducted without telling me|explain this deduction|the amount removed is higher than what I sent|extra charge on my transfer|I sent 20000 but 20050 left|why did you remove 100 naira|hidden charges|unknown fee on my statement|card maintenance charge|too many charges on this account|this fee was not there before|what are you charging me for|una charge too much|VAT was deducted why|monthly fee I did not agree to|small amount keeps going out|which kind charge be this|the bank charge is wrong|I was billed for something I do not know|why is there an additional cost|you charged me a fee for a free transfer|commission was removed from my money|dem comot extra money join the transfer|I did not know there was a fee|alert charge is too much|explain the 26 naira charge|surcharge on my payment|what is this levy|processing fee is too high`,
+"Something else":`can someone call me|I need help with my PIN|good morning|how do I open an account|I forgot my password|my app is not opening|I want to change my phone number|what time does the branch close|I need a loan|how do I get a new card|please upgrade my account|the app keeps crashing|I want my account statement|hello|thank you|what is my account number|I cannot log in|my card expired|how do I block my card|are you open on Saturday|I want to close my account|how can I increase my limit|update my address|link my BVN|I need to talk to an agent|do you have a branch in Ikeja|what is the exchange rate|how do I save with you|I love this app|where is the nearest ATM|help me|I have a question|how you dey|my token is not working|I need a cheque book|can I send dollars|how do I add a beneficiary|the OTP did not come|good evening I need support|who do I speak to`};
+const STOP=new Set('a an the i my you is are has have for it and to was but me in of on this that be your please'.split(' '));
+const stem=w=>w.replace(/(ed|ing|s)$/,'').replace(/(.)\1$/,'$1');
+function tokens(s){const a=(s.toLowerCase().replace(/[’']/g,'').replace(/didnt|never|havent|hasnt|dont|wasnt|cant/g,m=>m==='never'?'never':'not').match(/[a-z]+|\b2\b/g)||[]).filter(t=>!STOP.has(t)).map(stem);return a.concat(a.slice(1).map((x,i)=>a[i]+' '+x))}
+const vocab=new Set(),models=Object.entries(TRAIN).map(([label,t])=>{const n=new Map();let all=0;for(const k of t.split('|').flatMap(tokens)){vocab.add(k);n.set(k,(n.get(k)||0)+1);all++}return{label,n,all}});
+const PERSON='A person should read this',URGENT='Security team, now';
+function classify(s){
+ if(/\b(hack\w*|fraud\w*|scam\w*|stol\w*|steal\w*|thief|unauthori[sz]ed|did(n.?t| not) (make|do|authori[sz]e) (this|it|that|any)|not me|no be me)\b/i.test(s))return{label:URGENT,p:[],cues:[]};
+ const known=[...new Set(tokens(s))].filter(t=>vocab.has(t));
+ const r=models.map(m=>({label:m.label,n:m.n,all:m.all,s:known.reduce((a,t)=>a+Math.log(((m.n.get(t)||0)+.4)/(m.all+.4*vocab.size)),0)}));
+ const top=Math.max(...r.map(x=>x.s)),z=r.reduce((a,x)=>a+Math.exp(x.s-top),0);r.forEach(x=>x.p=Math.exp(x.s-top)/z);r.sort((a,b)=>b.p-a.p);
+ const best=r[0],rate=(m,t)=>(m.n.get(t)||0)/m.all,cues=known.filter(t=>r.slice(1).every(m=>rate(best,t)>2*rate(m,t)));
+ const sure=known.length&&best.p>=.7&&best.label!=='Something else';
+ return{label:sure?best.label:PERSON,p:known.length?r.map(x=>[x.label,x.p]):[],cues}
+}
+// Test messages are kept apart from the training list.
+const TEST=[
+["You guys debited me twice for one transfer",0],["They took the same payment two times",0],["I have two debits on my statement",0],["Una remove am twice o",0],["Sent money once, got debit alert twice",0],["Why is the same 10k going out again",0],["This is a double charge",0],["My account was hit two times for one payment",0],
+["My beneficiary never got the money",1],["Cash no enter her account",1],["The recipient is yet to receive it",1],["My guy never see alert",1],["I paid my tailor yesterday and she says nothing has come",1],["The money left but it did not reach him",1],["Receiver got nothing",1],["He only got half of what I sent",1],
+["It failed. Can you refund me?",2],["Where is the reversal?",2],["I want my funds back",2],["Transfer no work, return my money",2],["The payment was declined and I am still waiting for my cash",2],["I never got my refund",2],["Una debit me but the transfer fail",2],["Please reverse this transaction",2],
+["What is this 50 naira charge",3],["Why did you add a fee",3],["You removed more than the amount I sent",3],["Wetin be this deduction",3],["Your charges are too much",3],["Extra money left with my transfer",3],
+["Can someone call me?",4],["I need help with my PIN",4],["Good afternoon",4],["My app is not loading",4],["How do I get a loan",4],["I was not debited twice",4],
+["Someone hacked my account",5],["I did not make this transfer",5]];
+const NAMES=[...Object.keys(TRAIN).slice(0,4),PERSON,URGENT];
+const tests=TEST.map(([m,y])=>[m,NAMES[y],classify(m).label]);
+
+// ---------- 2. The money check. All amounts are whole kobo. ----------
+const money=v=>'₦'+(v/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const KINDS=['debit','fee','reversal','success','failed','timeout','settled','returned','credited'];
+function assess(c,rows){
+ const A=c.amount,out=(title,plain,why,ok)=>({title,plain,why,ok:!!ok});
+ const hold=why=>out('Conflicting evidence','Stop. The records disagree.',why+' Ask the reconciliation team to check the original records before anyone refunds.');
+ const seen=new Map();
+ for(const r of rows){const old=seen.get(r.id);if(old&&JSON.stringify(old)!==JSON.stringify(r))return hold('The same record appears with two different details.');
+  if(!KINDS.includes(r.type)||r.ref!==c.id||!Number.isSafeInteger(r.value)||r.value<=0)return hold('One record does not belong to this transfer.');
+  if(['debit','reversal','returned','credited'].includes(r.type)&&r.value!==A)return hold('One amount does not match the transfer.');seen.set(r.id,r)}
+ const ev=[...seen.values()],of=k=>ev.filter(r=>r.type===k),n=k=>of(k).length,D=n('debit'),R=n('reversal'),net=D-R,settled=of('settled').reduce((a,r)=>a+r.value,0);
+ if(!D)return hold('There is no record of money leaving the account.');
+ if(of('reversal').some(r=>!of('debit').some(d=>d.id===r.link)))return hold('A refund does not point to any payment here.');
+ if(n('failed')&&(n('success')||settled))return hold('One record says the transfer failed and another says it went through.');
+ if(settled>A)return hold('The other bank received more than was sent.');
+ if(net<0)return out('Refunded more than once',`Do not refund again. The bank paid ${c.who} back too many times.`,`${money(-net*A)} extra has gone back to ${c.who}. Pass it to the recovery team and explain it to the customer before anything is taken back.`);
+ if(n('failed')||n('returned')){const why=n('returned')?`${c.to}'s bank sent the money back.`:'The transfer failed.';
+  return net?out('Refund still owed',`${c.who} is owed ${money(net*A)}.`,`${why} The money has not gone back into ${c.who}'s account yet. Check whether a refund is already waiting in the queue, then follow it through.`):out('Refund recorded',`Do not refund again. ${c.who}'s money is back.`,`${why} The full amount has been returned. Ask ${c.who} to confirm it shows in the account, then close the case.`,1)}
+ if(!n('success')&&!settled)return out('Outcome unknown','Do not refund yet. Nobody knows if it went through.','The network did not reply in time. That does not mean the transfer failed, so a refund now could pay twice. Ask the network for the final answer.');
+ if(!settled)return out('Settlement not confirmed',`Do not refund yet. Find out if ${c.to}'s bank got the money.`,`The network says the transfer worked, but there is no proof the money reached ${c.to}'s bank. Ask for the settlement record.`);
+ if(net===0)return hold(`${c.who} was refunded, but the money also reached ${c.to}'s bank.`);
+ if(settled<A)return out('Only part arrived',`${money(A-settled)} is missing. Go and find it.`,`${money(A)} left ${c.who}'s account but only ${money(settled)} reached ${c.to}'s bank. Do not refund the full amount. Ask the reconciliation team to trace the gap.`);
+ if(net>1)return out('Possible double charge',`${c.who} looks to have been charged ${net===2?'twice':net+' times'}. Check the extra one.`,`${money(net*A)} left the account but only ${money(A)} was needed. Look for a refund already on its way before sending a new one.`);
+ if(n('fee')>1)return out('Fee taken twice',`Give back the second fee of ${money(of('fee')[1].value)}.`,'The transfer itself is fine. The bank took its fee two times for one transfer. Confirm the second line, then request a fee refund.');
+ if(R)return out('Double charge already fixed',`Do not refund again. ${c.who}'s extra money is already back.`,`One charge matches one transfer now. Ask ${c.who} to check the account, then close the case.`,1);
+ if(n('credited'))return n('fee')?out('Normal transfer fee',`Nothing is missing. The extra ${money(of('fee')[0].value)} is the transfer fee.`,`${c.to} has the full ${money(A)}. Explain the fee to ${c.who} in simple words, then close the case.`,1):out('Delivered',`${c.to} has the money.`,'The receiving bank confirms it is in the account. Share the proof with the customer and close the case.',1);
+ return out('Reached the other bank',`Do not refund. Ask ${c.to}'s bank to look for it.`,`The full ${money(A)} reached ${c.to}'s bank, but nothing here shows it entered ${c.to}'s own account.`)
+}
+const CASES=[
+{id:'TR-0821',tab:'Charged twice',who:'Tolu',to:'Ada',amount:8500000,story:'Tolu sent ₦85,000 once, but the bank took it twice.',say:'I sent ₦85,000 once. You debited me twice and she only received it once.',ev:[['10:42','D41','debit'],['10:42','D42','debit'],['10:43','S18','success'],['10:46','B07','settled']],late:['10:48','R23','reversal','D42'],btn:'A refund record just came in. Add it'},
+{id:'TR-0822',tab:'No answer from the network',who:'Emeka',to:'Ngozi',amount:3200000,story:'Emeka sent ₦32,000 and the network went quiet.',say:'I sent ₦32,000. The money no enter her account.',ev:[['11:03','D50','debit'],['11:04','S29','timeout']],late:['11:09','S30','success'],btn:'The network just replied. Add it'},
+{id:'TR-0823',tab:'Failed transfer',who:'Bisi',to:'Uche',amount:1200000,story:'Bisi’s ₦12,000 transfer failed, but the money still left.',say:'The transfer failed. I still haven’t received my refund.',ev:[['12:18','D62','debit'],['12:18','S44','failed']],late:['12:26','R38','reversal','D62'],btn:'A refund record just came in. Add it'},
+{id:'TR-0824',tab:'Only part arrived',who:'Musa',to:'Halima',amount:6500000,story:'Musa sent ₦65,000 and Halima can’t see it.',say:'The receiver has no credit. My ₦65,000 is gone.',ev:[['13:09','D77','debit'],['13:09','S53','success']],late:['13:41','B29','settled',null,5600000],btn:'The other bank’s record just came in. Add it'},
+{id:'TR-0825',tab:'A mystery ₦50',who:'Kemi',to:'Sade',amount:2000000,story:'Kemi sent ₦20,000, but ₦20,050 left her account.',say:'You took more than I sent. What is this extra 50 naira charge?',ev:[['14:20','D80','debit'],['14:20','F80','fee',null,5000],['14:21','S61','success'],['14:24','B33','settled'],['14:25','C33','credited']],late:['14:31','F81','fee',null,5000],btn:'One more charge just appeared. Add it'},
+{id:'TR-0826',tab:'Transfer bounced back',who:'Ifeanyi',to:'Zainab',amount:4000000,story:'Ifeanyi’s ₦40,000 reached Zainab’s bank, but not Zainab.',say:'It shows sent since morning but she got nothing on her side.',ev:[['09:05','D91','debit'],['09:05','S70','success'],['09:12','B41','settled']],late:['15:30','T41','returned'],btn:'Zainab’s bank sent it back. Add it'},
+{id:'TR-0827',tab:'Refunded twice',who:'Femi',to:'Grace',amount:1500000,story:'Femi’s ₦15,000 transfer failed and the bank refunded it.',say:'My transfer failed and I need my money back.',ev:[['16:02','D95','debit'],['16:02','S75','failed'],['16:10','R50','reversal','D95']],late:['16:40','R51','reversal','D95'],btn:'A second refund just appeared. Add it'}];
+const rowsOf=(c,late)=>[...c.ev,...(late?[c.late]:[])].map(([time,id,type,link,value])=>({ref:c.id,time,id,type,link:link||null,value:value??c.amount}));
+// Where the money is now, worked out from the same records.
+function whereIs(c,rows){const n=k=>rows.filter(r=>r.type===k).length,D=n('debit'),R=n('reversal'),there=n('returned')?0:rows.filter(r=>r.type==='settled').reduce((a,r)=>a+r.value,0),A=c.amount;
+ return{back:Math.min(D,R)*A,extra:Math.max(0,R-D)*A,middle:Math.max(0,(D-Math.min(D,R))*A-there),there,got:!!n('credited')}}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+let st={tab:'cases',i:0,late:false,dec:{},msg:'Abeg, I send money to my sister but she never see am'};
+const LINE={debit:(c)=>[`Money left ${c.who}'s account`,'Debit, bank ledger'],fee:()=>['The bank took its fee','Fee, bank ledger'],reversal:(c)=>[`Money went back to ${c.who}`,'Reversal, bank ledger'],success:()=>['The network said it worked','Success, switch'],failed:()=>['The network said it failed','Failed, switch'],timeout:()=>['The network did not answer','Timeout, switch'],settled:(c)=>[`Money reached ${c.to}'s bank`,'Settlement file'],returned:(c)=>[`${c.to}'s bank sent the money back`,'Return, settlement file'],credited:(c)=>[`Money entered ${c.to}'s account`,'Credit confirmed, receiving bank']};
+const TINT=[['#5b7cff','#2549ed'],['#8b7bff','#5a3fd6'],['#49b7f2','#1f7fc4'],['#4b5a86','#25305a'],['#6f8dff','#3a57c9'],['#38a3a5','#1d6f78'],['#7a8cb8','#4a5a86']];
+const face=(c,i)=>`<span class="av" style="--a:${TINT[i][0]};--z:${TINT[i][1]}" aria-hidden="true">${c.who.slice(0,2)}</span>`;
+const DRAW={debit:'M7 17 17 7M9 7h8v8',fee:'M7 17 17 7M9 7h8v8',reversal:'M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10',returned:'M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10',settled:'M4 10 12 4l8 6M6 10v8M12 10v8M18 10v8M4 20h16',credited:'M12 4v12M7 11l5 5 5-5M5 20h14',success:'M5 13l4 4L19 7',failed:'M7 7l10 10M17 7 7 17',timeout:'M12 7v5l3 3M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'};
+const HUE={reversal:['#d8ff9f','#aef05c','#16320a'],credited:['#d8ff9f','#aef05c','#16320a'],settled:['#4f72ff','#2549ed','#fff'],failed:['#f59388','#d9483b','#fff'],timeout:['#ffc36b','#e38a12','#3a1f00']};
+const icon=t=>{const[a,z,c]=HUE[t]||['#fff','#eef2ff','#2549ed'];return`<span class="av" style="--a:${a};--z:${z};color:${c}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${DRAW[t]}"/></svg></span>`};
+const quiet=['success','failed','timeout'];
+function cases(){
+ const c=CASES[st.i],rows=rowsOf(c,st.late),a=assess(c,rows),w=whereIs(c,rows),fees=rows.filter(r=>r.type==='fee').reduce((s,r)=>s+r.value,0),out=rows.filter(r=>r.type==='debit').length*c.amount;
+ $('list').innerHTML=CASES.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===st.i}">${face(x,i)}<span><b>${x.tab}</b><small>${st.dec[x.id]?'Reviewed':x.who+' to '+x.to}</small></span><span>${money(x.amount)}</span></button>`).join('');
+ $('ref').textContent=`Case ${c.id}`;$('story').textContent=c.story;$('say').innerHTML=`<small>${c.who}</small>${esc(c.say)}`;
+ $('left').innerHTML=`<b>${money(out)}</b> left ${c.who}'s account for this transfer${fees?`, plus ${money(fees)} in fees`:''}. Where is it now?`;
+ const parts=[['back',w.back,`Back with ${c.who}`],['extra',w.extra,'Refunded by mistake'],['mid',w.middle,'Not yet accounted for'],['there',w.there,w.got?`In ${c.to}'s account`:`At ${c.to}'s bank`]];
+ parts.forEach(([k,v])=>{const e=$('bar').querySelector('.'+k);e.hidden=!v;e.style.flexGrow=v/100});
+ $('key').innerHTML=parts.filter(p=>p[1]).map(([k,v,t])=>`<div><i class="${k}"></i><span>${t}</span><strong>${money(v)}</strong></div>`).join('');
+ $('late').textContent=st.late?'Take the new record away':c.btn;$('hint').textContent=st.late?'The advice has been updated.':'';
+ $('box').className='card ans'+(a.ok?' ok':'');$('st').textContent=a.title;$('plain').textContent=a.plain;$('why').textContent=a.why;
+ $('tl').innerHTML=rows.map((r,i)=>{const[p,t]=LINE[r.type](c);return`<li>${icon(r.type)}<div><b>${p}${st.late&&i===rows.length-1?'<mark>New</mark>':''}</b><small>${r.time}, ${t}, ${r.id}</small></div><strong>${quiet.includes(r.type)?'':money(r.value)}</strong></li>`}).join('');
+ $('done').textContent=st.dec[c.id]||'';
+}
+const EX=['Una don debit me two times','The money no enter her account','I did not get my refund','Wetin be this charge','I was not debited twice','Someone hacked my account'];
+function attempt(){
+ const r=classify(st.msg),words=[...new Set(st.msg.toLowerCase().match(/[a-z]+|\b2\b/g)||[])].filter(w=>!STOP.has(w)&&r.cues.includes(stem(w))).slice(0,4);
+ const why=r.label===URGENT?'It mentions something that sounds like fraud. This is a fixed rule, not a guess by the AI.':r.label===PERSON?(r.p.length?'The AI is not sure enough, or this is not about a transfer. It does not guess.':'There are no words here it recognises, so it does not guess.'):(words.length?'Words that gave it away: '+words.map(esc).join(', ')+'.':'The words together point this way.');
+ $('res').innerHTML=`<small>Trace would send this to</small><h2>${r.label}</h2><p>${why}</p>${r.p.map(([l,p])=>`<div class="m"><span>${l}</span><span>${p>.99?'99%+':p<.01?'<1%':Math.round(p*100)+'%'}</span><i style="--p:${(p*100).toFixed(1)}%"></i></div>`).join('')}`;
+}
+function go(t,push){if(!['cases','try','how'].includes(t))t='cases';st.tab=t;for(const v of['cases','try','how'])$('v-'+v).hidden=v!==t;document.querySelectorAll('nav button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(push){location.hash=t;scrollTo(0,0)}}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.go,true)};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const pick=i=>{st.i=i;st.late=false;cases()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);$('list').children[st.i].focus()}};
+$('open').onclick=()=>$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('toHow').onclick=()=>go('how',true);$('ask').onclick=()=>{st.msg=$('msg').value=EX[0];attempt();go('try',true)};
+$('late').onclick=()=>{st.late=!st.late;delete st.dec[CASES[st.i].id];cases()};
+const decide=t=>{st.dec[CASES[st.i].id]=t;cases()};
+$('agree').onclick=()=>decide('Recorded. You agreed with this step.');$('spec').onclick=()=>decide('Recorded. Sent to a specialist.');
+$('copy').onclick=async()=>{const c=CASES[st.i],rows=rowsOf(c,st.late),a=assess(c,rows);
+ const t=[`Trace case report ${c.id} (invented sample data)`,c.story,'',...rows.map(r=>`${r.time}  ${LINE[r.type](c)[0]}${['success','failed','timeout'].includes(r.type)?'':' '+money(r.value)}  [${r.id}]`),'',`Suggested step: ${a.plain}`,a.why,`Decision: ${st.dec[c.id]||'Not decided yet'}`].join('\n');
+ try{await navigator.clipboard.writeText(t);$('done').textContent='Case report copied. Paste it anywhere.'}catch{$('done').textContent='Your browser blocked copying. Select the text on the page instead.'}};
+$('msg').oninput=e=>{st.msg=e.target.value;attempt()};
+$('ex').innerHTML=EX.map(x=>`<button>${x}</button>`).join('');$('ex').onclick=e=>{const b=e.target.closest('button');if(b){st.msg=$('msg').value=b.textContent;attempt()}};
+const hit=tests.filter(t=>t[1]===t[2]).length,unsafe=tests.filter(t=>t[1]!==t[2]&&t[2]!==PERSON).length,tr=Object.values(TRAIN).reduce((a,t)=>a+t.split('|').length,0);
+$('f1').textContent=CASES.length;$('f2').textContent=tr;$('f3').textContent=`${hit} of ${tests.length}`;
+$('hit').textContent=`${hit} of ${tests.length}`;
+$('hitp').textContent=`test messages went to the right place. ${tests.length-hit-unsafe} of the misses went to a person and ${unsafe} went to the wrong team. It learned from ${tr} sample sentences, and the test messages were kept out of that list. Both sets were written for this demo, so this is not a promise about real customers.`;
+$('tests').innerHTML=tests.map(([m,y,p])=>`<tr class="${y!==p?'miss':''}"><td>${m}</td><td>${y}</td><td>${p}</td></tr>`).join('');
+$('gl').innerHTML=[['Debit','Money leaving an account.'],['Credit','Money entering an account.'],['Ledger','The bank’s main record book. It lists every debit and credit.'],['Switch','The network that carries a transfer from one bank to another.'],['Timeout','The network did not answer in time. The transfer may still have worked.'],['Settlement','When the money really moves between the two banks.'],['Reversal','Putting money back after a failed or extra debit.'],['Reconciliation','Comparing records from different places to find what doesn’t match.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+const start=d=>{if(d&&CASES[d.i])st={...st,...d};$('msg').value=st.msg;cases();attempt();go(location.hash.slice(1)||st.tab)};
+// Dot field: waves swell the dots blue, and beams of light run along the rows.
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function wave(cv){
+ const x=cv.getContext('2d'),G=17;let W=0,H=0,C=[],N=0,on=false,raf=0,mx=-999,my=-999,beams=[];
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  N=Math.ceil((W+G)/G);const o=cv.getBoundingClientRect(),bx=[...cv.parentElement.querySelectorAll('h1,h2,p,dt,dd,.b,.ask')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const q=(e.matches('.b,.ask')?e:g).getBoundingClientRect();return[q.left-o.left,q.top-o.top,q.right-o.left,q.bottom-o.top]});
+  C=[];for(let j=0;j*G<H+G;j++)for(let i=0;i<N;i++){const X=i*G+8,Y=j*G+8;let m=1;for(const[l,u,w,z]of bx)m=Math.min(m,(Math.hypot(Math.max(l-X,0,X-w),Math.max(u-Y,0,Y-z))-14)/70);C.push(Math.max(0,m))}
+  beams=Array.from({length:Math.max(3,Math.round(W/240))},(_,i)=>({r:Math.floor(((i*.618)%1)*H/G),p:((i*.37)%1)*1.4,v:.022+((i*.29)%1)*.02,o:0,lime:i%3===1}));draw(2600)};
+ function draw(t){
+  if(!W)return;x.clearRect(0,0,W,H);const s=t/1000,K=16,b=Array.from({length:K},()=>[]);
+  // slow, wide swells; many small shade steps keep the change smooth
+  for(let j=0;j*G<H+G;j++)for(let i=0;i<N;i++){const X=i*G+8,Y=j*G+8,clear=C[j*N+i];if(clear<.04)continue;
+   const a=Math.sin(X*.0052+Math.sin(Y*.006+s*.16)*1.3-s*.3),c=Math.sin(Y*.0095-X*.0026+s*.22);let e=Math.min(1,Math.max(0,a*.55+c*.45+.12)/1.05);e=e*e*(3-2*e)*clear;
+   const near=Math.max(0,1-Math.hypot(X-mx,Y-my)/170);e=Math.min(1,e+near*near*.45*clear);b[Math.min(K-1,Math.floor(e*K))].push(X,Y-e*3,.8+e*1.35)}
+  b.forEach((l,k)=>{const q=k/(K-1);x.fillStyle=`rgba(${70-33*q|0},${92-19*q|0},${170+67*q|0},${(.13+q*.55).toFixed(3)})`;x.beginPath();for(let n=0;n<l.length;n+=3){x.moveTo(l[n]+l[n+2],l[n+1]);x.arc(l[n],l[n+1],l[n+2],0,6.3)}x.fill()});
+  // beams glide along the rows and fade before they reach any words
+  for(const m of beams){const L=150,X=((m.p+s*m.v)%1.4)*(W+L)-L*.2,Y=m.r*G+8,i=Math.round((X-8)/G);if(i<0||i>=N)continue;
+   const u=C[m.r*N+i]||0,l=C[m.r*N+Math.max(0,i-8)]||0;m.o+=(Math.min(u,l)-m.o)*.04;if(m.o<.02)continue;const rgb=m.lime?'176,240,86':'37,73,237',g=x.createLinearGradient(X-L,0,X,0);
+   g.addColorStop(0,`rgba(${rgb},0)`);g.addColorStop(1,`rgba(${rgb},${(m.o*.6).toFixed(3)})`);x.fillStyle=g;x.fillRect(X-L,Y-.75,L,1.5);
+   const r=x.createRadialGradient(X,Y,0,X,Y,13);r.addColorStop(0,`rgba(${rgb},${(m.o*.8).toFixed(3)})`);r.addColorStop(.18,`rgba(${rgb},${(m.o*.32).toFixed(3)})`);r.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=r;x.fillRect(X-13,Y-13,26,26)}
+ }
+ const tick=t=>{raf=0;if(!on||document.hidden||still.matches)return;draw(t);raf=requestAnimationFrame(tick)},run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ const ro=new ResizeObserver(size);ro.observe(cv);document.fonts?.ready.then(size);const io=new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;if(on)run()});io.observe(cv);
+ document.addEventListener('visibilitychange',run);still.addEventListener('change',run);
+ cv.parentElement.addEventListener('pointermove',e=>{const q=cv.getBoundingClientRect();mx=e.clientX-q.left;my=e.clientY-q.top});cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+}
+document.querySelectorAll('[data-wave]').forEach(wave);
+const h=window.claude?.hot;h?.snapshot?.(()=>st);h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body></html>

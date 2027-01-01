@@ -33,6 +33,12 @@ a{color:inherit}
 .links{display:flex;gap:clamp(14px,2.4vw,32px);align-items:center;list-style:none;font-size:15px}
 .links a{text-decoration:none;font-weight:500}
 .links a:hover{text-decoration:underline;text-underline-offset:4px}
+/* Work menu */
+.b-nav{z-index:6}.b-nav:has(.wk.open){z-index:40}.wk{position:relative}
+.wk-b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:500}.wk-b svg{transition:transform .2s}.wk-b[aria-expanded=true] svg{transform:rotate(180deg)}.wk-b:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.wk-m{position:absolute;top:100%;left:-20px;min-width:232px;padding:10px 0;background:#fff;color:#000;border:1px solid #000;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.wk.open .wk-m{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.links .wk-m a{display:block;padding:11px 20px;font-size:17px;font-weight:600;color:#000;text-decoration:none}.links .wk-m a:hover,.links .wk-m a:focus-visible{background:var(--accent);color:#000;text-decoration:none;outline:0}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none!important;font-size:15px;line-height:1}
 .pill.solid{background:var(--ink);color:var(--paper)}
 
@@ -198,7 +204,7 @@ section.s{padding:clamp(80px,12vw,160px) var(--pad)}
   .rail{top:auto;bottom:14px;left:50%;transform:translateX(-50%);flex-direction:row;gap:2px}
   .rail button{font-size:0;padding:5px;gap:0}
   .rail button[aria-current="step"]{font-size:12px;gap:6px}
-  .b-nav .links li:not(:last-child){display:none}
+  .b-nav .links>li:not(:last-child):not(.wk){display:none}  .blk.b-nav{z-index:40}
   .hl{grid-column:1/-1;font-size:min(9.4vw,8cqh);align-self:start;margin-top:4vh}
   .portrait{grid-column:1/6;grid-row:auto;justify-self:start;max-height:none;width:auto;height:min(30cqh,240px)}
   .portrait figcaption{display:none}
@@ -212,7 +218,7 @@ section.s{padding:clamp(80px,12vw,160px) var(--pad)}
   .steps,.quotes{grid-template-columns:1fr}
   .contact .lead,.contact .reach{grid-column:1/-1}
   .contact .reach{margin-top:30px}
-  .site-nav .links li:not(:last-child){display:none}
+  .site-nav .links>li:not(:last-child):not(.wk){display:none} .wk-m{left:auto;right:-60px}
   .spec.type,.spec.brand{display:none}
   .sub .note,.ctas .note{left:auto!important;right:0;top:-30px!important}
   .hl .note{top:-30px!important}
@@ -942,7 +948,8 @@ body.night .bk{background:var(--bn)}
 <nav class="site-nav" aria-label="Main">
   <a class="mark" href="#top">Chinonso<i>.</i></a>
   <ul class="links">
-    <li><a href="#work">Work</a></li>
+    <li class="wk"><button type="button" class="wk-b" aria-expanded="false" aria-controls="wk1">Work<svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="wk-m" id="wk1"><a href="#work">Product design</a><a href="graphics-design">Graphic design</a><a href="#identity">Brand identity</a><a href="executive-assistant/">Executive assistant</a></div></li>
     <li><a href="#process">Process</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="Joy-Chinonso-Elias-CV.pdf" download="Joy-Chinonso-Elias-CV.pdf">CV</a></li>
@@ -973,7 +980,8 @@ body.night .bk{background:var(--bn)}
         <span class="note" style="right:0;top:-34px;--d:.1s" aria-hidden="true">3 links, max</span>
         <a class="mark real" href="#top">Chinonso<i>.</i></a>
         <ul class="links real">
-          <li><a href="#work">Work</a></li>
+          <li class="wk"><button type="button" class="wk-b" aria-expanded="false" aria-controls="wk2">Work<svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="wk-m" id="wk2"><a href="#work">Product design</a><a href="graphics-design">Graphic design</a><a href="#identity">Brand identity</a><a href="executive-assistant/">Executive assistant</a></div></li>
           <li><a href="#process">Process</a></li>
           <li><a href="about.html">About</a></li>
           <li><a class="pill" href="#contact">Start a project</a></li>
@@ -1892,6 +1900,20 @@ body.night .bk{background:var(--bn)}
   addEventListener('scroll',check,{passive:true}); window.__lenis&&window.__lenis.on('scroll',check);
   ['wave','point','heart','wink'].forEach(n=>{const i=new Image();i.src='assets/me-'+n+'.webp'});
 })();
+</script>
+<script>
+/* Work menu: opens on hover with a mouse, on tap or Enter everywhere, closes on Escape, a choice or a click elsewhere */
+document.querySelectorAll('.wk').forEach(w=>{
+  const b=w.querySelector('.wk-b');let t,byHover=0;
+  const set=o=>{clearTimeout(t);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+  b.addEventListener('click',()=>{const o=w.classList.contains('open');if(o&&performance.now()-byHover<500)return;set(!o)});
+  w.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){if(!w.classList.contains('open'))byHover=performance.now();set(true)}});
+  w.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')t=setTimeout(()=>set(false),220)});
+  w.addEventListener('focusout',e=>{if(!w.contains(e.relatedTarget)&&e.relatedTarget)set(false)});
+  w.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});
+  w.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))set(false)});
+});
 </script>
 </body>
 </html>
